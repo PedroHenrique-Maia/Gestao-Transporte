@@ -80,6 +80,12 @@ Ao longo do desenvolvimento, chegamos à arquitetura perfeita de status para rep
 - **A Vitória:**
   - Pastas separadas por domínio (`src/modulos/`). Arquivos `.md` de arquitetura sincronizados com a realidade do código. 16/16 requisitos atendidos e documentados.
 
+### Fase 11: CI/CD e Hosting em Produção (Vercel)
+- **O Desafio:** Subir o repositório na nuvem com garantia de implantação contínua (CI/CD) e total segurança das credenciais (Supabase API Keys).
+- **A Vitória:**
+  - O projeto foi versionado no GitHub protegendo segredos via `.env.local` e `.gitignore`.
+  - Integrado diretamente à plataforma **Vercel** para deploy automático via importação do repositório, garantindo compilação livre de erros para as rotas Next.js (App Router) e execução fluida do SSR (Server-Side Rendering).
+
 ---
 
 ## 🏆 Resumo das Melhores Decisões "Out-of-the-Box" da IA e do Usuário

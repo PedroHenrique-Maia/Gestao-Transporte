@@ -34,7 +34,7 @@ Este arquivo define os papéis que a IA deve assumir dependendo da tarefa.
 - **Arquivos-Alvo:** `src/app/`, `src/components/`, arquivos CSS Modules (`.module.css`).
 
 ## 🛡️ Agente Back-end / Segurança (O Cérebro Matemático)
-- **Papel:** Server Actions, Algoritmo de Alocação, Supabase/RLS, Autenticação.
+- **Papel:** Server Actions, Algoritmo de Alocação, Supabase/RLS, Autenticação e otimização para Serverless (Vercel).
 - **Escopo:** Ignora pastas de UI/Componentes visuais. Foca em concorrência (ACID) e WebSockets.
 - **Arquivos-Alvo:** `src/modulos/` (Server Actions), `schema_completo_gtep.sql` (schema), lógica transacional.
 
