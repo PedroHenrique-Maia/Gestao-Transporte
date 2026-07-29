@@ -4,6 +4,17 @@ Histórico evolutivo das decisões arquiteturais do projeto GTEP.
 
 ---
 
+### ADR-007: Hosting e CI/CD (Vercel)
+*   **Data:** 2026-07-29
+*   **Status:** Aceito
+*   **Contexto:** O projeto precisa de uma infraestrutura confiável e escalável para hospedagem do Next.js (App Router), incluindo funções Serverless e Edge.
+*   **Decisão:** Utilizar a plataforma **Vercel** acoplada ao repositório GitHub para integração e entrega contínua (CI/CD).
+*   **Consequência:**
+    - *Positivo:* Deploy automático a cada push no repositório, configuração zero para rotas dinâmicas do Next.js e escalonamento instantâneo.
+    - *Negativo:* Vendor lock-in com características específicas da plataforma (embora mitigável pelo uso nativo do Next.js).
+
+---
+
 ### ADR-006: Geocoding Reverso (Nominatim / OpenStreetMap)
 *   **Data:** 2026-07-25
 *   **Status:** Aceito

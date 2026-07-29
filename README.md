@@ -146,6 +146,14 @@ npm run dev
 
 5. Acesse [http://localhost:3000](http://localhost:3001).
 
+### 🚀 Deploy (Produção)
+
+O ambiente de produção e CI/CD está configurado para rodar na **Vercel** através de integração direta com o GitHub.
+Para espelhar o deploy ou recriar a infraestrutura:
+1. Importe o repositório no Dashboard da Vercel.
+2. Adicione as variáveis de ambiente (Supabase URL, Anon Key, e Service Role Key).
+3. O build (`next build`) será feito automaticamente.
+
 ---
 
 ## 📚 Documentação Complementar
