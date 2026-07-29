@@ -1,0 +1,100 @@
+================================================================================
+          SISTEMA DE GESTÃO DO TRANSPORTE DE DOCENTES E COLABORADORES
+                  DOCUMENTO DE ESPECIFICAÇÃO DE REQUISITOS
+                       GTEP - PUC-RIO (Case de Estudo)
+================================================================================
+
+PARTE I - MINIMUNDO (A OTIMIZAÇÃO IMPLACÁVEL E VISÃO ESTRATÉGICA)
+--------------------------------------------------------------------------------
+1. Visão Geral e Filosofia do Sistema
+A gestão da mobilidade docente no GTEP exige uma transição de processos manuais para uma arquitetura digital de precisão cirúrgica. O sistema atua como um "Cérebro Matemático" implacável, focado na eficiência extrema e na economia de recursos (combustível, tempo, veículos), inspirando-se em lógicas de malhas de companhias aéreas. O foco não é a estética ou "design bonitinho", mas a inteligência algorítmica para erradicar o desperdício gerado por "vagas fantasmas". O sistema age em tempo real, recalculando frotas e rotas dinamicamente, inclusive com veículos em movimento.
+
+2. Atores do Sistema, Governança e Matriz de Responsabilidade (Segregação de Funções)
+- Administrador: O arquiteto do sistema e fonte única da verdade. Cadastra pessoas (professores, motoristas, temporários), define as datas de validade (TTL) dos temporários e os pontos georreferenciados de embarque.
+  *Restrição*: O Administrador NÃO cadastra veículos e NEM assentos (capacidade). Ele desconhece os carros e a disponibilidade momentânea, garantindo a descentralização do ativo físico.
+- Professor (Docente): O passageiro central. Não tem autonomia para alterar a rota original. É submetido a uma janela de confirmação estrita no dia do transporte, devendo atestar o horário e validar/editar o local de embarque (podendo inserir metadados/texto extra).
+- Temporário (Pesquisador/Visitante): Visitantes de curto prazo sujeitos a políticas de Time-to-Live (validade). Seguem o mesmo fluxo do professor, mas cedem prioridade na alocação.
+- Motorista: Operador logístico e "Auditor da Realidade Físico-Digital". É o único responsável por cadastrar seus veículos e a capacidade de assentos (com travas de sistema para não esquecer esse preenchimento). Não pode alterar cadastros de passageiros. O motorista fecha o ciclo como a verdade absoluta via check-in.
+
+3. Automação do Ciclo de Confirmação (Combate às Vagas Fantasmas)
+A plataforma exige respostas rápidas. Semelhante a aplicativos de delivery de altíssima demanda, o sistema utiliza a Reclamação Dinâmica de Capacidade.
+- Disparo Matutino: 3 notificações automáticas, em intervalos de 30 minutos (janela total de 90 minutos).
+- Latência e Expurgo (Logística Reversa): Se não houver confirmação (ação ativa do professor selecionando o local de embarque), a reserva é compulsoriamente e automaticamente cancelada. Os alertas para aquele professor cessam e o motorista é notificado da alteração em tempo real.
+
+4. O "Coração da Logística" (Cálculo Automatizado e Recalibragem)
+A consolidação de confirmações alimenta instantaneamente o Cérebro Matemático. O algoritmo não foca na menor distância individual do passageiro, mas na máxima densidade e economia do recurso institucional (evitar veículos ociosos e gasto inútil de gasolina). Caso ocorra um cancelamento, o sistema recalcula de forma cirúrgica e instantânea quais veículos devem ir para a rua e redireciona rotas dinamicamente para os veículos necessários.
+
+5. O Dia do Transporte (Dynamic ETA e Tracking)
+O rastreamento em tempo real garante que os passageiros saibam exatamente onde o motorista está (Dynamic ETA - Estimativa de Chegada aos Pontos). No embarque, o Motorista executa a Auditoria de Presença obrigatória (Ida e Volta), cruzando a intenção confirmada com o embarque real.
+
+6. Inteligência de Dados e Auditoria Operacional
+O acúmulo de dados alimenta um Dashboard Interativo exclusivo do Administrador, gerando um histórico definitivo para consultas: presenças cruzadas, lotação máxima, padrões de atraso crônico e cancelamentos, permitindo o refinamento analítico da gestão da frota.
+
+
+================================================================================
+PARTE II - DOCUMENTO DE REQUISITOS DE SOFTWARE (Padrão IEEE/RUP)
+--------------------------------------------------------------------------------
+
+1. REQUISITOS FUNCIONAIS (RF)
+RF001 - Governança de Cadastros Base (Administrador)
+  Descrição: O Administrador cadastra Professores, Temporários (com data de expiração/TTL restrita) e Motoristas. Define também os locais e horários de embarque padrão. O Admin fica estritamente bloqueado de cadastrar dados de frota/veículos.
+RF002 - Gerenciamento Descentralizado de Ativos (Motorista)
+  Descrição: Apenas os Motoristas devem cadastrar os veículos que operam e a respectiva quantidade de assentos disponíveis. O sistema deve impedir (validar) que o motorista conclua atualizações sem informar corretamente o número de assentos.
+RF003 - Motor de Notificações e Reclamação Dinâmica
+  Descrição: O sistema dispara solicitações de confirmação na manhã da viagem, enviando 3 alertas com intervalo de 30 minutos entre eles. A notificação deve conter obrigatoriamente os dados de ida e volta, horário e local.
+RF004 - Confirmação e Edição de Local de Embarque
+  Descrição: Ao receber a notificação, o Professor/Temporário DEVE atestar o horário e selecionar/validar obrigatoriamente o local onde vai embarcar no mapa, podendo adicionar informações adicionais em texto. Sem alterar a rota matriz.
+RF005 - Expurgo Automático (Cancelamento por No-Show)
+  Descrição: Após a terceira tentativa sem confirmação, o sistema cancela a viagem automaticamente e notifica imediatamente o Motorista e o Passageiro para liberar a vaga.
+RF006 - Algoritmo "Cérebro Matemático" (Alocação Dinâmica)
+  Descrição: Com base nas confirmações e cancelamentos, o sistema recalcula a quantidade exata de veículos necessários para atender à demanda.
+  Regra: Em caso de cancelamento de rota ou no-show, o sistema deve recalcular dinamicamente uma nova rota eficiente, alocando recursos de forma inteligente em tempo real (mesmo com carros em movimento) para evitar desperdício.
+RF007 - Rastreamento e Dynamic ETA
+  Descrição: O sistema capta a geolocalização do app do Motorista. O Passageiro acompanha o trajeto exato, e o sistema fornece a estimativa de chegada (ETA) nos pontos.
+RF008 - Auditoria de Presença (Check-in)
+  Descrição: O Motorista obrigatoriamente registra o ponto de presença do passageiro tanto no embarque de Ida quanto no de Volta.
+RF009 - Comunicação/Mensageria Interna
+  Descrição: Envio de mensagens 1:1 ou coletivas em caso de imprevistos na gestão diária (alteração de grade, atrasos, rotas).
+RF010 - Dashboard e Histórico Analítico
+  Descrição: O sistema guarda de forma perene todos os dados (presenças reais x confirmadas, lotação dos veículos, rotas rodadas). O Administrador acessa essas informações via painel de controle (Dashboard) para consultas de auditoria.
+RF011 - Solicitação de Vaga Ad Hoc (Dias Não Previstos)
+  Descrição: Permite ao professor solicitar vaga em dias diferentes do previsto na grade. Essa solicitação deve ser endereçada exclusivamente para a aprovação do Administrador.
+
+2. REQUISITOS NÃO FUNCIONAIS (RNF)
+RNF001 - Desempenho Algorítmico (Baixa Latência): O recálculo de alocação de veículos e rotas deve ocorrer de forma rápida e inteligente, suportando veículos em movimento. Arquiteturas baseadas em filas (ex: Kafka, RabbitMQ) ou websockets em linguagens de alta performance (Go, Rust ou Node.js avançado) são imperativas.
+RNF002 - Confiabilidade ("Nível Companhia Aérea"): O sistema não pode permitir margem para erros na contagem de assentos. A consistência de dados (ACID) na alocação de vagas deve ser tratada com bloqueios transacionais e concorrência estrita.
+RNF003 - Usabilidade Focada no Dado: O design da interface deve priorizar a eficiência brutal da informação e da ação (UX focada na inteligência e não na estética pura).
+RNF004 - Segurança e Privacidade: Os dados de localização (celulares) coletados alimentam o "cérebro matemático" e devem ser ofuscados quando não diretamente relacionados ao trajeto do dia.
+
+3. REGRAS DE NEGÓCIO CRÍTICAS (RN)
+RN001 - Restrição de Frota do Admin: O Administrador é tecnicamente impedido de vincular ou criar instâncias de Veículos; isso pertence ao domínio do Motorista.
+RN002 - Regra de Densidade Máxima: O sistema otimiza para economizar recursos (combustível, carros desnecessários). A roteirização e alocação não priorizam a distância mais curta para o passageiro A ou B, mas sim a eliminação de assentos vazios e quilometragem ociosa.
+RN003 - Priorização Docente: Em caso de recálculo que evidencie falta de assentos após otimização da frota, o Usuário Temporário perde o assento em favor do Professor.
+
+================================================================================
+FIM DO DOCUMENTO
+================================================================================
+--------------------------------------------------------------
+REQUISITOS DO SISTEMA DE GERÊNCIA DO TRANSPORTE DE PROFESSORES
+--------------------------------------------------------------
+
+Requisitos funcionais:
+
+
+O sistema deve permitir:
+- definição de perfis de usuários (administrador, professor, motorista e temporário);
+- cadastro de professores, motoristas e temporários (apenas o administrador);
+- cadastro de temporários com período de validade definido (apenas o administrador);
+- cadastro de veículos e da quantidade de lugares em cada um (apenas os motoristas);
+- cadastro de locais e horários de embarque padrão (apenas o administrador);
+- envio automático de solicitação de confirmação (ida e volta, horário e local) ao usuário (professor ou temporário) na manhã do dia em que está previsto o uso do transporte;
+- edição do local de embarque usando o recurso do mapa e inserção de informações adicionais;
+- reenvio automático da solicitação de confirmação após 30 minutos caso não haja resposta do usuário;
+- cancelamento automático da reserva e liberação da vaga após três tentativas sem confirmação; 
+- cálculo automático da quantidade de veículos necessária para atender às confirmações;
+- envio de mensagens entre usuários, de forma individual ou coletiva;
+- solicitação de vaga (endereçada ao administrador) em um dia diferente do previsto;
+- cancelamento do uso com notificação automática ao motorista;
+- acompanhamento em tempo real do trajeto dos veículos, com estimativa de chegada aos pontos de embarque;
+- geração de relatórios e histórico de utilização do transporte;
+- registro de presença no embarque de ida e de volta (apenas o motorista).

@@ -1,0 +1,166 @@
+/**
+ * -----------------------------------------------------------------------------
+ * O QUE FAZ: Módulo de CSS exclusivo para o aplicativo do Professor/Passageiro.
+ * POR QUE: Seguindo a premissa de Mobile-First e alta performance (Vanilla CSS),
+ * este arquivo foca num design premium (App-like), claro (White Mode) e com
+ * interações intuitivas para requisição de viagens.
+ * -----------------------------------------------------------------------------
+ */
+
+.layoutMobile {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.conteudoMobile {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1rem;
+  padding-bottom: 90px;
+}
+
+/* ==========================================================================
+   Navegação Inferior (Bottom Bar)
+   ========================================================================== */
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid #e5e7eb;
+  z-index: 1000;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.bottomLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  gap: 0.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.bottomLinkActive {
+  color: #000000; 
+}
+
+/* ==========================================================================
+   Cartões e Textos
+   ========================================================================== */
+.title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #000000;
+}
+
+.subtitle {
+  color: #4b5563;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Formulários e Botões
+   ========================================================================== */
+.btnPrimary {
+  background-color: #000000;
+  color: #ffffff;
+  font-weight: 800;
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  transition: background-color 0.2s;
+  text-decoration: none;
+  display: block;
+}
+
+.btnPrimary:hover {
+  background-color: #374151;
+}
+
+.btnDanger {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  font-weight: 800;
+  border: 1px solid #f87171;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  transition: all 0.2s;
+}
+
+.btnDanger:hover {
+  background-color: #fecaca;
+}
+
+.inputField {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  color: #000000;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.inputField:focus {
+  border-color: #000000;
+}
+
+.label {
+  font-weight: 600;
+  color: #000000;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* ==========================================================================
+   Mapa (Leaflet Container)
+   ========================================================================== */
+.mapContainer {
+  height: 250px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #000000;
+  margin-bottom: 1rem;
+  z-index: 1; /* Para não sobrepor modals */
+}

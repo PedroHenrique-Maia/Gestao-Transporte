@@ -1,0 +1,1113 @@
+Sistema: http://localhost:3000/entrar
+Projeto Supabase: GTEP_Sistema_Transporte
+senha: StudioVilla@321
+token: bp_5b64db1b77099424eff79d2cf08fb23558affe17
+API KEY: sb_publishable_gMkLwfdn-Pfn19AXNltKSw_FcFWxbT3
+
+
+
+
+
+MELHORIAS APÓS A CONCLUSÃO DOS REQUESITOS
+[necessarios regra para caso faça alteração das regras de locais e horarios]
+[acertar tratativa caso um carro seja cancelado ou diminua a quantidade de acentos]
+[acertar para caso seja desativado o motorista realocar os passageiros]
+[precisamos de um tela com total de reserva para aquele dia e o total de vagas para aquele dia]
+[tela com o total de vagas ocupdas e disponiveis]
+[exibir vans disponiveis]
+[trocar o nome de vans ativas para trasportes operando]
+[acertar relatorios]
+[quando cadastrar um usuario ja aparecer para selecionar os dias e os locais de embarque]
+[a tela do admin na visão geral sempre ao atualizar esta indo para a data do dia, prefiro que o filtro padrão seja ver todo o historico, ai vc limita 10 linhas por pagina e permita navegar entre as paginas]
+[mudar nome de VAN para trasporte]
+[adicionar nome do usuario logado na aba professor, e motorista]
+[Remover todos emoticons]
+[]
+[]
+[]
+[]
+[]
+[]
+[]
+[]
+
+
+
+1 vou fazer as melhorarias e ajustes finos.
+2 vamos tentar deixar tudo menos complicado sem muita complexibilidade de codigo desnecessarios mais aqui temos que ter muita atenção o sistema não poder perder nenhuma das suas funções nem mudar a forma que ele opera, e apenas para ser "facil" para eu estudar explicar e entender o codigo, caso possivel 
+3 vamos limpar todos arquivos denesearios e organizar tudo de forma mais simples para eu enteder e explicar o codigo, basicamente arrumar a casa de forma didatica, para qualquer um conseguir entender onde esta as coisas 
+4 vamos melhorar toda a documentação, vamos rever todas os arquivos para documentar tudo, até para eu entender tudo e poder explicar tudo,
+
+
+
+
+5 vamos verificar se o sistema esta de acordo com todas as instruções 
+6 vamos atualizar todas as instruçlões para que seja possivel desenvolver o mesmo sistema sem perguntas e duvidas, pois vai esta tudo devidamente documentado, perfeito para rodar com goal
+7 adicionar mais relatorios como, total de corridas finalizadas, total de corridas em andamento, tota de corridas canceladas
+8 Painel do Motorista - Sem Nome ficou sem o nome do motorista sendo que tem aessa informação no cadastro
+9 melhorar o cadastro de locais de embarque para visualizar no mapa
+10 remover as skill: skills-lock.json
+11 adicionar função ao botão faltou
+12 alterar os textos do sistema para poulir menos, e ser mais objetivo
+13  sempre que encontrar no codigo alguma função, ou condição que tenha relação com os requesitos precisar ser comentada o que esta fazendo, como esta fazendo e por que esta fazendo
+
+
+12	README.md	Não menciona proxy.ts (CORS proxy para Nominatim)
+13	README.md	Não lista dependências externas (leaflet, react-leaflet, lucide-react)
+14	.INSTRUCTIONS.md	Menciona Zod como obrigatório, mas não está sendo usado atualmente
+15	.INSTRUCTIONS.md	Menciona pgcrypto para criptografia de PII, mas não está implementado
+
+Pendências Anotadas (Para Revisão Futura)
+Zod — Planejado para validação de Server Actions, não implementado.
+pgcrypto — Planejado para criptografia de PII, não implementado.
+OSRM Docker — Servidor público pode ter instabilidade em produção.
+
+
+
+
+
+
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Avaliação Especializada do Documento de Especificação de Requisitos: Sistema de Gestão do Transporte GTEP - PUC-Rio
+1. Contextualização Estratégica e Viabilidade Operacional
+A modernização da logística corporativa e académica representa um dos maiores desafios operacionais para instituições de investigação de ponta. O documento de especificação de requisitos submetido, centrado no desenvolvimento de um Sistema de Gestão de Transporte para o Grupo de Tecnologia e Engenharia de Petróleo (GTEP) da PUC-Rio, propõe uma transição fundamental para a eficiência institucional. A substituição de processos de agendamento manuais e descentralizados — historicamente baseados em folhas de cálculo e aplicações de mensageria genéricas — por uma plataforma B2E (Business-to-Employee) centralizada e orientada a dados, reflete um amadurecimento organizacional inegável.
+
+O cenário descrito no documento revela ineficiências clássicas associadas à gestão de frotas não otimizadas, nomeadamente a ociosidade de veículos decorrente de faltas não notificadas (no-shows) e a superlotação ocasionada pela total ausência de previsibilidade da procura diária. Ao instituir um sistema focado na rastreabilidade, na confirmação proativa e na alocação algorítmica de lugares com base numa hierarquia rígida de prioridades (Docentes versus Colaboradores Temporários), o projeto apresenta um alinhamento inequívoco com as melhores práticas de mobilidade corporativa sustentável e eficiente. O retorno sobre o investimento (ROI) deste tipo de solução consolida-se não apenas na redução direta de custos operacionais com combustível e manutenção de frotas subutilizadas, mas também na mitigação drástica do tempo administrativo desperdiçado na organização manual de itinerários. Ademais, fortalece a marca empregadora (Employer Branding), ao garantir um deslocamento seguro, previsível e tecnologicamente assistido para o capital intelectual da instituição, atuando diretamente na redução do absentismo e no aumento da produtividade.   
+
+A presente avaliação técnica e arquitetural submete o documento de requisitos a um escrutínio profundo e exaustivo. A análise desdobra-se sobre a sua conformidade com os padrões internacionais de Engenharia de Requisitos (em particular a norma ISO/IEC/IEEE 29148), a robustez da arquitetura de software proposta (com ênfase em modelos de sincronização offline-first para dispositivos móveis e rastreio telemétrico de alta frequência em tempo real), a viabilidade matemática e heurística do motor de alocação de capacidade (enquadrado no Problema de Roteamento de Veículos), e, de forma crítica e transversal, o enquadramento estrito às legislações laborais e de proteção de dados, com especial atenção às políticas institucionais da própria universidade.
+
+2. Análise Normativa da Engenharia de Requisitos (Normas IEEE)
+O documento em apreço informa ter sido elaborado de acordo com as melhores práticas de Engenharia de Software preconizadas por Ian Sommerville e pelo Rational Unified Process (RUP), adotando referências históricas ao padrão IEEE. Para que um Documento de Especificação de Requisitos de Software (SRS - Software Requirements Specification) seja considerado maduro e apto a transitar para a fase de conceção arquitetural e codificação, este deve garantir que todos os requisitos sejam corretos, inequívocos, completos, consistentes, classificados por grau de importância e, fundamentalmente, verificáveis de forma objetiva.   
+
+Historicamente, o padrão IEEE 830-1998 ditava a estrutura básica e monolítica de um SRS. No entanto, este paradigma foi superado pela norma internacional ISO/IEC/IEEE 29148 (publicada em 2011 e revista em 2018), que unifica, expande e moderniza as diretrizes para a engenharia de requisitos de sistemas complexos. A estrutura apresentada no caso de estudo do GTEP adota uma abordagem híbrida, dividindo o documento numa Visão de Negócio (Minimundo) e numa visão técnica (Requisitos Funcionais, Não Funcionais e Regras de Negócio). Embora a intenção seja meritória, a norma ISO/IEC/IEEE 29148 estabelece uma taxonomia mais granular, exigindo a separação formal entre a Especificação de Requisitos de Negócio (BRS), a Especificação de Requisitos de Stakeholders (StRS) e, finalmente, o SRS propriamente dito, garantindo que as necessidades de alto nível sejam sistematicamente traduzidas em especificações técnicas rastreáveis.   
+
+A análise técnica da documentação submetida revela oportunidades críticas de refinamento e reestruturação para atingir a conformidade plena com o rigor exigido pela norma IEEE 29148, particularmente no que concerne à eliminabilidade de ambiguidades e à definição de critérios de aceitação testáveis.   
+
+Identificador Original	Redação Original no Documento	Diagnóstico de Inconformidade (IEEE 29148)	Proposta de Redação Conforme a Norma
+RNF002	O sistema de rastreamento deve suportar requisições simultâneas de localização via websockets ou polling, atualizando o mapa sem travamentos.	
+Ambíguo e não verificável. O termo "sem travamentos" é subjetivo e não quantificável. Mistura decisões de design (WebSockets/polling) com requisitos de desempenho.
+
+O serviço de backend deve suportar até 2.000 conexões WebSocket simultâneas, processando e retransmitindo pacotes de geolocalização com uma latência máxima de 200 milissegundos no percentil 95 (P95).
+RNF001	A interface do motorista deve ser responsiva, acessível em smartphones/tablets, com botões grandes para o registro de presença...	
+O termo "botões grandes" carece de rigor técnico e não define um padrão de usabilidade ou ergonomia testável.
+
+Os elementos de interação primária (ex: botões de Check-in) na interface móvel do motorista devem possuir uma área de toque mínima de 48x48 dp (density-independent pixels), assegurando conformidade com as diretrizes de acessibilidade W3C/WCAG aplicadas a dispositivos táteis móveis.
+RF013	O aplicativo do Motorista enviará a localização (GPS), permitindo que passageiros e o Administrador acompanhem em tempo real e vejam estimativas de chegada.	
+Carece de especificidade quanto à frequência de transmissão (taxa de varredura) e precisão aceitável, parâmetros vitais para o consumo de bateria e arquitetura do servidor.
+
+A aplicação móvel do motorista deve capturar e transmitir as coordenadas geográficas (Latitude/Longitude) ao servidor com uma frequência fixa de 5 segundos, desde que a precisão do sinal de GPS seja inferior a 20 metros de margem de erro.
+  
+Além da correção semântica ilustrada, um SRS estruturalmente íntegro exige a implementação de uma matriz de rastreabilidade explícita (Traceability Matrix). O documento atual lista Regras de Negócio (RN) isoladas dos Casos de Uso (UC) e dos Requisitos Funcionais (RF). O padrão IEEE 29148 impõe que cada requisito funcional aponte inequivocamente para a regra de negócio que o governa e para o caso de uso ou critério de aceitação que o materializa. A título exemplificativo, o RF009 (Cálculo Automático) e o RF008 (Cancelamento Automático) encontram-se intrinsecamente ligados à RN001 e RN003, respetivamente, ligação esta que deve ser documentada de forma bidirecional para facilitar auditorias e análises de impacto durante a evolução do software.   
+
+Complementarmente, a especificação falha ao omitir uma secção dedicada aos Requisitos de Interface Externa, um componente mandatório segundo as diretrizes IEEE. O documento não especifica como o sistema comunicará com serviços cartográficos de terceiros (como Google Maps API, Mapbox ou OpenStreetMap) para viabilizar o RF006 (Editar Local de Embarque via Mapa) ou para calcular as matrizes de distância e tempos de viagem essenciais para a estimativa de chegada (ETA) prevista no RF013. A ausência destes constrangimentos de arquitetura e dependências externas compromete a estimativa de custos e a exequibilidade técnica do projeto nas fases subsequentes.   
+
+3. Avaliação Lógica dos Requisitos Funcionais e Modelação UML
+A especificação funcional descreve um sistema concebido para atuar de forma predominantemente proativa. Ao enviar notificações automáticas e aguardar a confirmação do utilizador, a arquitetura reduz a fricção cognitiva, não exigindo que docentes e colaboradores se recordem de aceder a um portal diariamente. Trata-se de uma decisão de conceção de excelência; contudo, a orquestração temporal detalhada nos requisitos revela fragilidades lógicas que inviabilizariam a operação no mundo real.
+
+3.1 Tratamento de Exceções e Conflitos Temporais
+O conjunto normativo composto pelo RF005 (Disparar Solicitação), RF007 (Reenvio Automático) e RF008 (Cancelamento Automático) estipula que o sistema proceda à notificação dos passageiros na manhã do dia de uso previsto, aguardando um período de 30 minutos por uma resposta afirmativa. Na ausência desta, realizam-se até três tentativas. Se o utilizador não responder à terceira tentativa, a reserva é sumariamente cancelada (RN003), libertando a vaga para o algoritmo de alocação.
+
+A mecânica descrita colapsa sob a perspetiva da engenharia operacional. Assumindo que uma rota matinal inicie o seu percurso às 07:00 da manhã, o envio da primeira notificação às 05:30 ou 06:00, seguido de três janelas de 30 minutos, empurraria a confirmação final para um horário coincidente ou posterior ao início da viagem. O motor de alocação algorítmica (RF009) necessita de tempo computacional para processar a matriz de otimização de rotas e, criticamente, os operadores logísticos (motoristas e administradores) necessitam de margem de manobra para preparar os veículos com base no redimensionamento da frota exigido pelas confirmações reais. A correção arquitetural imperativa dita que os eventos de "Check-in Antecipado" sejam desencadeados no período vespertino do dia útil anterior (D-1), estabelecendo um horário limite (cut-off time) inegociável, por exemplo, às 20:00 horas. Apenas com o conjunto de confirmações rigorosamente consolidado na noite anterior poderá o Módulo de Alocação processar as complexidades do roteamento para a alvorada seguinte.   
+
+Outro hiato funcional grave reside na RN001 (Prioridade de Embarque), a qual estabelece de forma categórica que os Professores detêm prioridade absoluta sobre os Temporários em cenários onde a procura excede a capacidade física da frota alocada. O documento omite, de forma flagrante, o critério de desempate intra-perfil. Se um veículo tem capacidade estrita para 15 passageiros e existem 16 Professores elegíveis e confirmados para aquele trajeto, o sistema não possui uma instrução formalizada sobre quem deverá ser alocado ou transferido para uma lista de espera. Os critérios (seja a ordem cronológica de confirmação, a antiguidade do vínculo institucional, ou a proximidade geográfica ótima ao longo da rota) devem ser estabelecidos de forma matemática e determinística no SRS, impedindo comportamentos aleatórios do motor de inferência.   
+
+3.2 Crítica e Expansão da Modelação UML
+A representação UML em PlantUML fornecida no minimundo oferece uma abstração coerente de alto nível, porém insuficiente para guiar uma implementação de software escalável.
+
+No diagrama de Casos de Uso, a relação entre atores e processos reflete adequadamente o controlo de acessos baseado em papéis (RBAC). No entanto, o UC02 (Registrar Presença e Iniciar Rota) negligencia o principal fluxo de exceção da operação logística: a tentativa de embarque de um passageiro que, embora pertença à instituição, não efetuou a confirmação prévia e, consequentemente, não figura no manifesto eletrónico gerado pelo algoritmo. Para que o sistema não paralise a operação física no terreno, o caso de uso deve prever uma extensão lógica (<<extend>> "Forçar Inclusão de Passageiro"), condicionada a uma validação visual por parte do Motorista quanto à disponibilidade instantânea de lugares sentados no habitáculo.
+
+Relativamente ao Diagrama de Classes, a herança topológica entre Usuario e Temporario está corretamente desenhada ao isolar a propriedade restritiva dataFimValidade. O grande défice encontra-se na modelação geoespacial. A classe Rota ostenta atributos rudimentares (origem e destino), ignorando a realidade de que o transporte corporativo não se resume a um trajeto ponto-a-ponto, mas a um grafo direcionado composto por múltiplas paragens sequenciais dotadas de restrições de tempo (Time Windows).
+
+Entidade / Classe Proposta	Atributos e Métodos Estruturais Necessários	Justificação Funcional no Contexto do Sistema
+Paragem (Waypoint)	
+latitude: Decimal(10,8)
+
+
+longitude: Decimal(10,8)
+
+
+ordemSequencial: Integer
+
+
+janelaChegadaEstimada: Time
+
+Entidade relacional N:1 com Rota. Absolutamente vital para suportar o RF006 (Edição em Mapa) e o recálculo algorítmico do tempo de percurso.
+EventoTelemetria	
+timestamp: DateTime
+
+
+latitude: Decimal(10,8)
+
+
+longitude: Decimal(10,8)
+
+
+velocidadeInstantanea: Decimal
+
+Classe imutável que regista a série temporal do RF013. Suporta a emissão de alertas e o cálculo histórico de otimização de rotas.
+RegistoEmbarque (CheckIn)	
+momentoValidacao: DateTime
+
+
+latitudeLocal: Decimal
+
+
+longitudeLocal: Decimal
+
+
+metodoValidacao: Enum(Manual, NFC)
+
+Desacopla o Agendamento do Embarque efetivo. A captura de coordenadas no ato do embarque serve para auditoria antifraude e conformidade legal (RF014).
+
+  
+4. Arquitetura Descentralizada: Offline-First e Sincronização Móvel
+A arquitetura tecnológica basilar descrita no Minimundo postula a adoção de um padrão N-Tier distribuído, suportado por tecnologias maduras como React Native ou Flutter para os clientes móveis. Este stack tecnológico é adequado, contudo, a resposta aos desafios logísticos impostos pelo ambiente exige soluções arquiteturais de vanguarda que vão além da tradicional conectividade cliente-servidor ininterrupta.
+
+O requisito mais desafiador da interface móvel (RNF005) determina que a aplicação do motorista possua tolerância a falhas na camada de rede, permitindo o registo do embarque de passageiros (Check-in) mesmo em zonas de exclusão de cobertura celular (3G/4G), sincronizando os dados de forma resiliente após a reestabilização da conectividade. Na engenharia de aplicações móveis multiplataforma, depender exclusivamente de soluções de armazenamento local baseadas em chave-valor, como o AsyncStorage ou o MMKV, para emular filas de sincronização, é considerado um antipadrão arquitetural de elevado risco. Em cenários de redes intermitentes, estas abordagens culminam frequentemente em anomalias transacionais, tais como a duplicação severa de registos no servidor central (double-sync ou phantom reads) ou a perda irreparável de dados de embarque quando a aplicação é encerrada abruptamente.   
+
+Para cumprir estritamente o RNF005, a engenharia de software deve incorporar um paradigma Offline-First, alicerçado em bases de dados relacionais embebidas no próprio dispositivo móvel, operando em conjunção com o padrão de conceção Outbox.   
+
+Solução Arquitetural Móvel	Mecanismo de Sincronização	Vantagens no Contexto do Projeto GTEP
+WatermelonDB	Implementação reativa baseada em SQLite. O programador desenvolve os endpoints de conciliação.	
+Otimizado para grandes volumes de dados no cliente. As atualizações da UI são instantâneas (Observable), não bloqueando o motorista enquanto a sincronização decorre em segundo plano.
+
+PowerSync	Replicação lógica contínua a partir do PostgreSQL central para o SQLite local via streaming.	
+Elimina o desenvolvimento complexo de lógicas de resolução de conflitos, garantindo a integridade transacional de ponta a ponta. Excelente para garantir que o manifesto de passageiros está sempre íntegro antes do início da rota.
+
+  
+O fluxo operacional seguro opera da seguinte forma: quando o Motorista regista um passageiro, a aplicação insere um registo na tabela local (ex: checkins_outbox no SQLite) utilizando uma chave primária gerada deterministicamente no cliente (UUIDv4) como chave de idempotência. A interface reage imediatamente à gravação local, proporcionando uma experiência sem latência aparente ao utilizador. Simultaneamente, uma tarefa orquestrada em segundo plano (Background Task) monitoriza o estado do socket TCP/IP de rede. Assim que o sinal de rádio regressa, a fila do Outbox é transmitida para o backend. Se a conexão cair durante o envio, a chave de idempotência salvaguarda o sistema relacional central (PostgreSQL) contra a gravação repetida do mesmo ato de embarque. Esta robustez local-first imuniza a operação diária contra as flutuações de rede típicas de zonas industriais remotas ou polos de pesquisa geolocalizados em áreas periféricas.   
+
+5. Rastreamento e Distribuição Telemétrica em Tempo Real
+A componente técnica mais sensível à degradação de desempenho encontra-se materializada no RF013 (Rastreamento e ETA) em conjugação com o RNF002. A exigência é que a posição do veículo, transmitida de forma contínua pelo telemóvel do motorista, seja retransmitida a múltiplos passageiros e ao painel administrativo simultaneamente.
+
+A adoção de métodos tradicionais de varredura cíclica HTTP (HTTP Polling ou Long Polling) para obter coordenadas constitui um equívoco de desenho de sistemas grave. Se cem utilizadores mantiverem a aplicação aberta num intervalo de atualização de dois segundos, o backend será bombardeado com dezenas de milhares de requisições por minuto que, na sua vasta maioria, não trarão qualquer variação útil de dados, esgotando o limite de conexões do servidor e exaurindo a bateria dos dispositivos periféricos.   
+
+A transição arquitetural para o protocolo WebSocket resolve a bidirecionalidade e reduz a sobrecarga de cabeçalhos (header overhead) a escassos bytes por trama (frame), operando sobre conexões TCP persistentes estabelecidas após o handshake HTTP inicial. Contudo, um servidor Node.js ou Spring Boot mantém o estado das conexões WebSocket em memória local. Se a frota escalar e a infraestrutura for distribuída horizontalmente através de balanceadores de carga, um passageiro ligado ao Servidor A não receberá a atualização do GPS submetida pelo motorista ligado ao Servidor B.   
+
+A resolução deste estrangulamento arquitetural dita a introdução imperativa do Redis como camada intermédia de publicação e subscrição (Broker Pub/Sub) e armazenamento volátil em memória.
+
+Ingestão e Desacoplamento: O telemóvel do Motorista envia o pacote de coordenadas via WebSocket para qualquer nó do backend. O servidor de aplicação, ao invés de atuar em escritas dispendiosas em disco no PostgreSQL (que rapidamente colapsaria sob alta taxa de Ingestão e Saída de dados), injeta os dados na base em memória Redis.   
+
+Operações Geoespaciais Indexadas: O Redis não atua apenas como um barramento de mensagens; ele possui um conjunto de instruções nativas de manipulação de dados geoespaciais (comandos GEO). Através do comando GEOADD, as coordenadas do veículo são indexadas num Conjunto Ordenado (Sorted Set). A genialidade reside no facto de o Redis converter a latitude e a longitude numa chave combinada de 52 bits utilizando o algoritmo de Geohashing.   
+
+Processamento de Proximidade: Com os dados armazenados como Geohashes, o backend pode utilizar o comando GEODIST (para avaliar a distância métrica imediata entre o veículo e a paragem do passageiro) e GEOSEARCH (para detetar veículos em aproximação e despoletar os alertas de ETA previstos no RF013) com complexidade de tempo virtualmente O(1), independentemente do tamanho da frota.   
+
+Distribuição Instantânea: Em uníssono com a gravação geoespacial, o servidor publica o pacote processado num canal efémero do Redis Pub/Sub, denominado por exemplo canal:rota_GTEP_04. Todos os servidores aplicacionais no grupo de auto-escala ouvem esse canal interno e retransmitem o pacote instantaneamente para os clientes WebSocket que subscreveram essa mesma rota, garantindo latências ponta-a-ponta na ordem dos milissegundos.   
+
+6. O Motor Analítico: Algoritmo de Alocação e VRP
+A especificação atribui ao algoritmo subjacente ao RF009 a designação de "Coração da Logística". A sua finalidade é calcular, baseando-se no vetor de confirmações captadas no dia anterior, não apenas a volumetria de viaturas necessárias, mas as trajetórias ótimas que respeitem as restrições da capacidade dos veículos e a prioridade dos perfis.
+
+Do ponto de vista da investigação operacional e otimização matemática, este desafio não permite formulações simples. Representa uma das variantes mais intrincadas da otimização combinatória: o Problema de Roteamento de Veículos (VRP - Vehicle Routing Problem). Devido ao seu crescimento combinatório de natureza fatorial, o VRP puro enquadra-se na classe de complexidade NP-Difícil (NP-Hard). Isto significa que a força bruta computacional é incapaz de testar todas as permutações de rotas quando o número de paragens ultrapassa algumas dezenas.   
+
+O cenário logístico do GTEP requer um modelo hiper-especializado: o Problema de Roteamento de Veículos com Frota Heterogénea e Janelas de Tempo Limitadas (HFVRPTW), com uma camada adicional de ordenação baseada na prioridade do cliente (VRPTP). A natureza heterogénea deriva do pressuposto do RF003 de que existirão múltiplos tipos de viaturas (ex: ligeiros de 4 lugares, minivans de 9, miniautocarros de 20 lugares). A restrição de prioridade impõe a obrigatoriedade matemática de incluir Professores (prioridade absoluta) no espaço de soluções antes de otimizar a inclusão de Temporários.   
+
+6.1 A Formulação e a Heurística de Clarke-Wright
+A exigência de o algoritmo resolver a alocação num tempo de processamento aceitável inviabiliza a procura por soluções matematicamente exatas através de programação linear pura para instâncias de tamanho real. A arquitetura de software deve, por conseguinte, integrar uma meta-heurística construtiva robusta. Na indústria contemporânea, o padrão analítico de referência para a inicialização e resolução do VRP com frota variada é a família de algoritmos baseada no Método de Economias de Clarke e Wright (Clarke-Wright Savings Algorithm).   
+
+O motor de cálculo desenhado sobre as premissas deste algoritmo processaria as confirmações da seguinte forma estruturada:
+
+Isolamento Hierárquico: O motor separa o espaço de procura em dois subconjuntos. Resolve-se a roteirização do subconjunto dos Professores primeiramente, admitindo os nós dos Temporários apenas como possibilidades residuais para o preenchimento ótimo do veículo.   
+
+Solução Estrela Inicial: A estrutura algorítmica assume transitoriamente que cada utilizador confirmado exigirá um veículo dedicado que sai do laboratório base (Depósito 0), procede ao embarque no ponto i, e retorna.   
+
+Cálculo da Matriz de Economias: Para cada par concebível de passageiros, identificados pelos nós i e j, o algoritmo calcula um coeficiente numérico chamado "Economia" (S 
+ij
+​
+ ). Esta métrica quantifica a diminuição na distância (ou tempo) global caso ambos os passageiros partilhem o mesmo percurso subsequente, em detrimento de abordagens isoladas. A formulação métrica universal deste princípio obedece à equação:
+
+S 
+ij
+​
+ =d 
+i0
+​
+ +d 
+0j
+​
+ −d 
+ij
+​
+ 
+
+onde d 
+i0
+​
+  e d 
+0j
+​
+  correspondem às distâncias radiais do depósito base aos pontos de embarque de i e j, e d 
+ij
+​
+  traduz a distância topológica de transição entre ambos os pontos.   
+
+Consolidação por Restrição Capacitada: A matriz de valores de poupança é ordenada de forma rigorosamente decrescente. Iniciando no par de nós com maior economia registada, o algoritmo propõe a fusão dos dois passageiros numa única rota. Neste limiar de decisão atua a restrição crucial do VRP Capacitado (CVRP): o sistema valida no banco de dados se a soma de passageiros agregados ultrapassa o atributo de lugares sentados (RF003) do veículo com maior capacidade disponível no momento.   
+
+Acomodação, Exclusão e Excesso: Quando a inserção do nó de um Colaborador Temporário conduzir à violação da capacidade máxima da viatura (atingindo o teto estrutural), esse nó é liminarmente preterido dessa rota específica. O algoritmo itera para abrir uma nova rota com uma viatura de dimensão inferior. Se a matriz de viaturas disponíveis para o dia esgotar a sua soma de assentos antes de resolver o subconjunto de Alta Prioridade, é invocado o fluxo excecional, emitindo automaticamente a notificação ao Administrador indicando rutura da frota, tal como exigido pelo RF009.   
+
+Embora heurísticas como a de Clarke-Wright sejam sub-ótimas — ou seja, não atestam matematicamente que se encontrou a solução absoluta de menor custo do universo combinatório — elas operam a uma velocidade que suporta ambientes de decisão logística em tempo quase-real, e podem ser paralelizadas e refinadas em passagens subsequentes com processos iterativos (como Buscas Locais ou Algoritmos Genéticos) para aperfeiçoar a proximidade geográfica terminal.   
+
+7. Conformidade Regulatória Rigorosa: Impactos Laborais (CLT) e a Lei de Proteção de Dados (LGPD)
+As restrições de arquitetura de dados subjacentes à criação de uma aplicação corporativa de mobilidade extrapolam substancialmente o domínio da engenharia algorítmica ou da seleção de infraestrutura em nuvem, situando-se nos terrenos do direito e do Compliance. Um sistema submetido ao crivo académico-institucional da PUC-Rio não tolera zonas cinzentas de atuação. O RNF004 expõe uma camada superficial de enquadramento jurídico, todavia as raízes do tratamento telemático exigem parametrizações definitivas focadas nas vertentes do controlo laboral e do direito fundamental à privacidade.   
+
+7.1 Implicações do Rastreamento GPS e a CLT
+A introdução sistemática da transmissão contínua de posição global a partir do telemóvel do Motorista (RF013) estabelece um vector complexo na relação entre entidade patronal (ou empresa terceirizada de frotas) e trabalhador. O corpo consolidado da jurisprudência do Tribunal Superior do Trabalho (TST) compreende a utilização de soluções tecnológicas de monitorização como extensão válida do legítimo poder diretivo das organizações. Contudo, essa presunção de legalidade não é absoluta e defronta-se com prerrogativas estruturais.   
+
+O Paradoxo do Trabalho Externo: A praxe jurídica tende a enquadrar profissionais de transporte no artigo 62, inciso I, da Consolidação das Leis do Trabalho (CLT), classificando-os como trabalhadores externos isentos de marcação de ponto e imunes ao cômputo de horas extraordinárias. Todavia, a imposição da utilização de um aplicativo móvel (RF014) que reporta com alta precisão geoespacial horários de embarque, itinerários rígidos (rotas algoritmicamente impostas) e paragens intermédias configura, material e tecnicamente, um ambiente de Controlo de Jornada telemático ativo. A manutenção do estatuto de exceção torna-se insustentável perante a auditoria de tribunais, expondo as entidades responsáveis a riscos substanciais de passivo laboral (requerimento de horas in itinere e tempo à disposição do empregador).   
+
+Riscos de Indenização e Violação Intima: O limite fronteiriço da licitude repousa no direito constitucional à reserva da vida privada (Artigo 5º, inciso X, CF/88). Qualquer contaminação do rastreamento durante intervalos de refeição (intrajornada) ou o prolongamento do fluxo do GPS após a conclusão do horário fixado transgride a esfera privada do motorista, tornando a arquitetura do aplicativo passível de gerar indenizações por danos morais.   
+
+Salvaguardas de Arquitetura de Software: Para blindar a instituição, a aplicação móvel desenvolvida no RNF005 necessita deter rotinas físicas rígidas que cerceiem a leitura e envio de coordenadas GPS instantaneamente após a máquina de estados sinalizar a conclusão da última paragem da rota. Qualquer gravação de dados pós-expediente corrompe irremediavelmente a legalidade sistémica.   
+
+7.2 Tratamento Exaustivo e Consentimento (LGPD) e Políticas da PUC-Rio
+A interceção quotidiana de matrizes contendo dados identitários (nomes e matrículas) cruzadas com horários estritos de permanência e geolocalização constitui uma operação massiva e persistente de tratamento de dados, atraindo inevitavelmente a tutela jurídica imposta pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018). O incumprimento destes preceitos resulta em contingências que escalam desde advertências públicas até sanções onerosas (art. 52 da referida legislação).   
+
+O desenho de arquitetura do sistema GTEP está inevitavelmente condicionado pelas normativas expostas na Política de Privacidade, nos Termos de Uso e no Manual de Boas Práticas formalizados institucionalmente pela PUC-Rio, os quais determinam salvaguardas que devem ser codificadas diretamente nas regras de negócio do banco de dados:   
+
+Dimensão Crítica	Análise à Luz da LGPD e Diretivas Institucionais da PUC-Rio
+Bases Legais (Art. 7º e 11º)	
+Alicerçar a recolha telemétrica sobre o consentimento simples (Art. 7º, I) revela-se frágil em ambientes laborais e de subordinação académica, dada a assimetria inerente entre as partes. O sistema, enquadrando a PUC-Rio no papel de Controladora dos dados, deve fundamentar o rastreio na premissa da Execução de Contrato (logística operacional previamente celebrada) conjugada, complementarmente, com o Legítimo Interesse (gestão rigorosa e proteção de ativos da frota), submetidos ao Teste de Proporcionalidade.
+
+Transparência e Minimização	
+A política de dados dita que interfaces de captação de utilizadores não podem invocar permissões de forma silenciosa e ambígua. Ao registar-se ou na primeira utilização, o sujeito de direitos deve ser notificado perentoriamente sobre as exatas finalidades associadas à colheita (Art. 6º, III), devendo os dados absorvidos limitarem-se estritamente à geometria do transporte logístico. Requerer acesso não justificado a diretórios de imagem ou agendas de contactos nos dispositivos quebra a presunção de legalidade.
+
+Anonimização Determinística (RF015)	
+O requisito especifica a necessidade de arquivos de histórico exaustivo para geração de volumetria. Contudo, orientações corporativas e os princípios de retenção não sancionam o arquivo perene de dados granularmente indiciários. A arquitetura de persistência do PostgreSQL terá de conter gatilhos (Triggers) ou tarefas automatizadas (cron jobs) programadas para executar rotinas irreversíveis de ofuscação e truncagem sobre dados de perfil individual após a expiração dos prazos legais de salvaguarda, transmutando os registos identificáveis em informação macro-estatística inofensiva perante o crivo punitivo da LGPD.
+
+Integração com o Encarregado (DPO)	
+Segundo o normativo estrutural da PUC-Rio, a plataforma B2E deverá dispor de canais simplificados que redirecionem ou acionem sistemicamente o Encarregado de Proteção de Dados (DPO institucional, contatável em encarregado-lgpd@puc-rio.br) aquando de quaisquer solicitações fundadas no Art. 18 da lei, nomeadamente ações para exercício do direito à eliminação, confirmação de tratamento e oposição.
+
+  
+8. Estratégia de Implantação e Mitigação de Riscos Técnicos
+A adoção disruptiva de uma plataforma centralizadora de logística, num ambiente cuja preexistência consistia na permeabilidade da fragmentação informal (tais como comunicações por WhatsApp e preenchimento livre de folhas de cálculo), não comporta abordagens bruscas do tipo transição em massa (Big Bang). A compartimentação delineada no documento em três fases denota um raciocínio tático de entregas incrementais consentâneo com a metodologia ágil.
+
+Na Fase 1, a centralidade recai imperiosamente sobre a assimilação estável da ingestão e registo de procura através de validações SSO (integradas preferencialmente com serviços de identidade pré-existentes na universidade), por forma a extinguir ciclos obsoletos e estancar a descoordenação nos prazos de validade associados aos perfis temporários ditados pela RN002.
+A Fase 2 embute o momento de maior tensão infraestrutural ao instanciar o algoritmo VRP com o app mobile de telemática ativa. Os constrangimentos associados ao escoamento precoce das baterias dos dispositivos requerem refinação fina sobre a manipulação das subrotinas de geolocation no âmbito do React Native, optando-se por equilíbrios algorítmicos entre atualizações distanciadas por tempo ou por filtro de deslocamento espacial (Distance Filter), mantendo acesa a conectividade WebSocket sem esgotar permanentemente as threads de execução principal.
+Por fim, a Fase 3, centrada na inteligência analítica empresarial (Analytics), materializa o verdadeiro ganho capital da otimização: a formulação de métricas de desempenho vitais, medindo taxas granulares de assentos vazios sobre a quilometragem global gerada, viabilizando o ajuste cíclico das heurísticas matemáticas e confirmando a eficácia e perenidade do investimento estratégico do sistema logístico.
+
+9. Conclusão
+O Documento de Especificação de Requisitos da plataforma de gestão e rastreio para a mobilidade do GTEP da PUC-Rio materializa a essência da transição tecnológica na academia, demonstrando uma perceção aguçada de que a substituição de expedientes analógicos e informais por arquiteturas baseadas na orquestração de dados traduz a alavanca basilar da rentabilização operacional corporativa sustentável.   
+
+Todavia, a avaliação técnica rigorosa expôs que, sob o manto de um fluxo aparentemente fluído, residem insuficiências substanciais face às balizas estruturantes estabelecidas por normativos consolidados, com especial relevo para a norma ISO/IEC/IEEE 29148. A omissão de limiares verificáveis nos requisitos não funcionais e a estruturação lógica sub-aproveitada impõem uma severa refatoração documental prévia à fase de codificação.   
+
+O pilar sistémico reside inequivocamente nas opções cirúrgicas de arquitetura delineadas na presente análise: a substituição do frágil paradigma online-only pela robustez irrevogável do padrão Offline-First integrado ao armazenamento outbox (potenciado por soluções como WatermelonDB ou PowerSync), coligado ao suporte de ingestão veloz por WebSocket escoado dinamicamente numa orquestração ágil assente em Pub/Sub e chaves de Geohashing a cargo do Redis. No cerne matemático, a injeção do algoritmo clássico de economias formulado por Clarke e Wright viabilizará, com tempos de execução admiráveis, o enquadramento rígido do roteamento capacitado e prioritário da frota.   
+
+Numa última e imperativa convergência sistémica, a salvaguarda proativa e irrepreensível dos pilares consubstanciados na Legislação Laboral e na integridade de processamento de dados albergada na LGPD (articulada num alinhamento inflexível e documentado perante as direções preceituadas pelo regulamento interno do controlador universitário) não serve apenas como amortecedor de litigiosidades; esta conformidade é a coroa estabilizadora que legitima plenamente o controlo inteligente do GTEP PUC-Rio na salvaguarda da dignidade e segurança do seu valioso capital investigativo, propiciando um paradigma evolutivo exemplar no ecossistema logístico B2E contemporâneo.   
+
+
+
+ padrões internacionais de Engenharia de Requisitos (em particular a norma ISO/IEC/IEEE 29148), a robustez da arquitetura de software proposta (com ênfase em modelos de sincronização offline-first para dispositivos móveis e rastreio telemétrico de alta frequência em tempo real), a viabilidade matemática e heurística do motor de alocação de capacidade (enquadrado no Problema de Roteamento de Veículos), e, de forma crítica e transversal, o enquadramento estrito às legislações laborais e de proteção de dados, com especial atenção às políticas institucionais da própria universidade.
+ 
+  Engenharia de Software preconizadas por Ian Sommerville e pelo Rational Unified Process (RUP), adotando referências históricas ao padrão IEEE. Para que um Documento de Especificação de Requisitos de Software (SRS - Software Requirements Specification) seja considerado maduro e apto a transitar para a fase de conceção arquitetural e codificação, este deve garantir que todos os requisitos sejam corretos, inequívocos, completos, consistentes, classificados por grau de importância e, fundamentalmente, verificáveis de forma objetiva.
+  
+  dentificador Original	Redação Original no Documento	Diagnóstico de Inconformidade (IEEE 29148)	Proposta de Redação Conforme a Norma
+RNF002	O sistema de rastreamento deve suportar requisições simultâneas de localização via websockets ou polling, atualizando o mapa sem travamentos.	
+Ambíguo e não verificável. O termo "sem travamentos" é subjetivo e não quantificável. Mistura decisões de design (WebSockets/polling) com requisitos de desempenho.
+
+O serviço de backend deve suportar até 2.000 conexões WebSocket simultâneas, processando e retransmitindo pacotes de geolocalização com uma latência máxima de 200 milissegundos no percentil 95 (P95).
+RNF001	A interface do motorista deve ser responsiva, acessível em smartphones/tablets, com botões grandes para o registro de presença...	
+O termo "botões grandes" carece de rigor técnico e não define um padrão de usabilidade ou ergonomia testável.
+
+Os elementos de interação primária (ex: botões de Check-in) na interface móvel do motorista devem possuir uma área de toque mínima de 48x48 dp (density-independent pixels), assegurando conformidade com as diretrizes de acessibilidade W3C/WCAG aplicadas a dispositivos táteis móveis.
+RF013	O aplicativo do Motorista enviará a localização (GPS), permitindo que passageiros e o Administrador acompanhem em tempo real e vejam estimativas de chegada.	
+Carece de especificidade quanto à frequência de transmissão (taxa de varredura) e precisão aceitável, parâmetros vitais para o consumo de bateria e arquitetura do servidor.
+
+A aplicação móvel do motorista deve capturar e transmitir as coordenadas geográficas (Latitude/Longitude) ao servidor com uma frequência fixa de 5 segundos, desde que a precisão do sinal de GPS seja inferior a 20 metros de margem de erro.
+
+lém da correção semântica ilustrada, um SRS estruturalmente íntegro exige a implementação de uma matriz de rastreabilidade explícita (Traceability Matrix). O documento atual lista Regras de Negócio (RN) isoladas dos Casos de Uso (UC) e dos Requisitos Funcionais (RF). O padrão IEEE 29148 impõe que cada requisito funcional aponte inequivocamente para a regra de negócio que o governa e para o caso de uso ou critério de aceitação que o materializa. A título exemplificativo, o RF009 (Cálculo Automático) e o RF008 (Cancelamento Automático) encontram-se intrinsecamente ligados à RN001 e RN003, respetivamente, ligação esta que deve ser documentada de forma bidirecional para facilitar auditorias e análises de impacto durante a evolução do software.Complementarmente, a especificação falha ao omitir uma secção dedicada aos Requisitos de Interface Externa, um componente mandatório segundo as diretrizes IEEE. O documento não especifica como o sistema comunicará com serviços cartográficos de terceiros (como Google Maps API, Mapbox ou OpenStreetMap) para viabilizar o RF006 (Editar Local de Embarque via Mapa) ou para calcular as matrizes de distância e tempos de viagem essenciais para a estimativa de chegada (ETA) prevista no RF013. A ausência destes constrangimentos de arquitetura e dependências externas compromete a estimativa de custos e a exequibilidade técnica do projeto nas fases subsequentes
+
+O grande défice encontra-se na modelação geoespacial. A classe Rota ostenta atributos rudimentares (origem e destino), ignorando a realidade de que o transporte corporativo não se resume a um trajeto ponto-a-ponto, mas a um grafo direcionado composto por múltiplas paragens sequenciais dotadas de restrições de tempo (Time Windows).Entidade / Classe PropostaAtributos e Métodos Estruturais NecessáriosJustificação Funcional no Contexto do SistemaParagem (Waypoint)latitude: Decimal(10,8)longitude: Decimal(10,8)ordemSequencial: IntegerjanelaChegadaEstimada: TimeEntidade relacional N:1 com Rota. Absolutamente vital para suportar o RF006 (Edição em Mapa) e o recálculo algorítmico do tempo de percurso.EventoTelemetriatimestamp: DateTimelatitude: Decimal(10,8)longitude: Decimal(10,8)velocidadeInstantanea: DecimalClasse imutável que regista a série temporal do RF013. Suporta a emissão de alertas e o cálculo histórico de otimização de rotas.RegistoEmbarque (CheckIn)momentoValidacao: DateTimelatitudeLocal: DecimallongitudeLocal: DecimalmetodoValidacao: Enum(Manual, NFC)Desacopla o Agendamento do Embarque efetivo. A captura de coordenadas no ato do embarque serve para auditoria antifraude e conformidade legal (RF014).
+
+O motor de cálculo desenhado sobre as premissas deste algoritmo processaria as confirmações da seguinte forma estruturada:Isolamento Hierárquico: O motor separa o espaço de procura em dois subconjuntos. Resolve-se a roteirização do subconjunto dos Professores primeiramente, admitindo os nós dos Temporários apenas como possibilidades residuais para o preenchimento ótimo do veículo.Solução Estrela Inicial: A estrutura algorítmica assume transitoriamente que cada utilizador confirmado exigirá um veículo dedicado que sai do laboratório base (Depósito 0), procede ao embarque no ponto $i$, e retorna.Cálculo da Matriz de Economias: Para cada par concebível de passageiros, identificados pelos nós $i$ e $j$, o algoritmo calcula um coeficiente numérico chamado "Economia" ($S_{ij}$). Esta métrica quantifica a diminuição na distância (ou tempo) global caso ambos os passageiros partilhem o mesmo percurso subsequente, em detrimento de abordagens isoladas. A formulação métrica universal deste princípio obedece à equação:$$S_{ij} = d_{i0} + d_{0j} - d_{ij}$$
+onde $d_{i0}$ e $d_{0j}$ correspondem às distâncias radiais do depósito base aos pontos de embarque de $i$ e $j$, e $d_{ij}$ traduz a distância topológica de transição entre ambos os pontos.Consolidação por Restrição Capacitada: A matriz de valores de poupança é ordenada de forma rigorosamente decrescente. Iniciando no par de nós com maior economia registada, o algoritmo propõe a fusão dos dois passageiros numa única rota. Neste limiar de decisão atua a restrição crucial do VRP Capacitado (CVRP): o sistema valida no banco de dados se a soma de passageiros agregados ultrapassa o atributo de lugares sentados (RF003) do veículo com maior capacidade disponível no momento.Acomodação, Exclusão e Excesso: Quando a inserção do nó de um Colaborador Temporário conduzir à violação da capacidade máxima da viatura (atingindo o teto estrutural), esse nó é liminarmente preterido dessa rota específica. O algoritmo itera para abrir uma nova rota com uma viatura de dimensão inferior. Se a matriz de viaturas disponíveis para o dia esgotar a sua soma de assentos antes de resolver o subconjunto de Alta Prioridade, é invocado o fluxo excecional, emitindo automaticamente a notificação ao Administrador indicando rutura da frota, tal como exigido pelo RF009.Embora heurísticas como a de Clarke-Wright sejam sub-ótimas — ou seja, não atestam matematicamente que se encontrou a solução absoluta de menor custo do universo combinatório — elas operam a uma velocidade que suporta ambientes de decisão logística em tempo quase-real, e podem ser paralelizadas e refinadas em passagens subsequentes com processos iterativos (como Buscas Locais ou Algoritmos Genéticos) para aperfeiçoar a proximidade geográfica terminal.
+
+
+
+
+--------------------------------------------------------------
+REQUISITOS DO SISTEMA DE GERÊNCIA DO TRANSPORTE DE PROFESSORES
+--------------------------------------------------------------
+
+Requisitos funcionais:
+
+O sistema deve permitir:
+- definição de perfis de usuários (administrador, professor, motorista e temporário);
+- cadastro de professores, motoristas e temporários (apenas o administrador);
+- cadastro de temporários com período de validade definido (apenas o administrador);
+- cadastro de veículos e da quantidade de lugares em cada um (apenas os motoristas);
+- cadastro de locais e horários de embarque padrão (apenas o administrador);
+- envio automático de solicitação de confirmação (ida e volta, horário e local) ao usuário (professor ou temporário) na manhã do dia em que está previsto o uso do transporte;
+- edição do local de embarque usando o recurso do mapa e inserção de informações adicionais;
+- reenvio automático da solicitação de confirmação após 30 minutos caso não haja resposta do usuário;
+- cancelamento automático da reserva e liberação da vaga após três tentativas sem confirmação; 
+- cálculo automático da quantidade de veículos necessária para atender às confirmações;
+- envio de mensagens entre usuários, de forma individual ou coletiva;
+- solicitação de vaga (endereçada ao administrador) em um dia diferente do previsto;
+- cancelamento do uso com notificação automática ao motorista;
+- acompanhamento em tempo real do trajeto dos veículos, com estimativa de chegada aos pontos de embarque;
+- geração de relatórios e histórico de utilização do transporte;
+- registro de presença no embarque de ida e de volta (apenas o motorista).
+
+
+
+
+
+
+Identificador	Descrição do Requisito	Tipo de Requisito	Atores Envolvidos	Ações Automatizadas	Restrições de Acesso	Fonte
+RF01	Definição de perfis de usuários (administrador, professor, motorista e temporário).	Configuração	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF02	Cadastro de professores, motoristas e temporários, incluindo período de validade para perfis temporários.	Cadastro	Administrador, Professor, Motorista, Temporário	Não	Apenas administrador	1
+RF04	Cadastro de veículos e da respectiva quantidade de lugares disponíveis.	Cadastro	Motorista	Não	Apenas motorista	1
+RF05	Cadastro de locais e horários de embarque padrão no sistema.	Cadastro	Administrador	Não	Apenas administrador	1
+RF06	Envio de solicitação de confirmação (ida/volta, horário, local) na manhã da utilização do serviço.	Notificação	Professor, Temporário	Sim	Não especificado	1
+RF07	Edição do local de embarque via mapa e inserção de informações adicionais pelo usuário.	Edição	Professor, Temporário	Não	Não especificado	1
+RF08	Reenvio automático da solicitação de confirmação após 30 minutos sem resposta do usuário.	Notificação	Professor, Temporário	Sim	Não especificado	1
+RF09	Cancelamento automático da reserva e liberação da vaga após três tentativas de contato sem confirmação.	Reserva	Sistema	Sim	Não especificado	1
+RF10	Cálculo automatizado da quantidade de veículos necessária para atender às confirmações recebidas.	Logística	Sistema	Sim	Não especificado	1
+RF11	Envio de mensagens entre usuários (individual ou coletiva) via sistema.	Comunicação	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF12	Solicitação de vaga em dia diferente do previsto endereçada para aprovação do administrador.	Solicitação	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF13	Cancelamento do uso do transporte com envio de notificação automática ao motorista.	Notificação	Motorista, Professor, Temporário	Sim	Não especificado	1
+RF14	Acompanhamento em tempo real do trajeto do veículo e estimativa de horário de chegada.	Monitoramento	Administrador, Professor, Motorista, Temporário	Sim	Não especificado	1
+RF15	Geração de relatórios gerenciais e histórico completo de utilização do transporte.	Relatório	Não especificado	Não	Não especificado	1
+RF16	Registro de presença dos passageiros no momento do embarque de ida e de volta.	Registro	Motorista	Não	Apenas motorista	1
+
+Especificação Funcional: Sistema de Gerência do Transporte de Professores
+1. Introdução e Visão Estratégica
+A gestão da mobilidade docente em ambientes institucionais complexos exige uma transição definitiva do modelo de orquestração manual para uma arquitetura digital integrada. A dependência de processos legados e descentralizados não apenas eleva o risco de falhas operacionais críticas, mas também resulta na subutilização crônica de ativos logísticos. Este sistema foi concebido para automatizar o ciclo de vida do transporte, mitigando erros de agendamento e otimizando recursos institucionais através de uma visão analítica. O propósito fundamental deste documento é estabelecer as diretrizes técnicas para uma solução que centralize o estado da verdade operacional, integrando administração, corpo docente e logística de campo (motoristas) em um ecossistema coeso de dados e serviços. Esta visão estratégica depende, primordialmente, da estruturação rigorosa dos perfis de acesso e suas respectivas matrizes de responsabilidade.
+2. Governança de Acessos e Matriz de Responsabilidades
+Em uma arquitetura de sistemas corporativos, a segregação de funções (SoD) é o mecanismo primário para garantir a integridade dos fluxos de trabalho e a segurança dos dados. A definição clara de perfis não apenas previne conflitos de agendamento, mas assegura a Integridade Referencial do sistema — garantindo, por exemplo, que cada veículo esteja obrigatoriamente vinculado a um operador habilitado e que registros de presença sejam vinculados a usuários autenticados.
+O sistema opera sob quatro perfis fundamentais:
+Administrador: Gestor central responsável pela manutenção da consistência do banco de dados. Suas competências incluem o provisionamento de usuários (professores, motoristas e temporários), a gestão de políticas de acesso temporal e a definição dos parâmetros de embarque (locais e horários). É o nó de decisão para a validação de fluxos de exceção.
+Professor: Usuário final do serviço. Possui permissões para interagir com a máquina de estados de confirmação, realizar geolocalização de embarque via interface de mapa, inserir metadados adicionais em suas reservas e utilizar os canais de mensageria.
+Motorista: Responsável pelo Gerenciamento Descentralizado de Ativos. Cabe a este perfil o input técnico de veículos e capacidade de assentos, além da execução do protocolo de validação de presença em tempo real (check-in de ida e volta).
+Temporário: Perfil sujeito a políticas de Time-to-Live (TTL). Possui competências operacionais idênticas às do professor, porém com acesso condicionado a um período de validade definido pelo Administrador no momento do cadastro.
+Uma vez estabelecidos os perfis, o sistema estrutura os parâmetros de Master Data necessários para que os fluxos dinâmicos operem com máxima precisão.
+3. Gestão de Cadastros e Ativos Logísticos
+O rigor no cadastro de entidades é o que permite ao sistema processar a inteligência de cálculo necessária para a operação. A descentralização da gestão de ativos (veículos) para os motoristas garante que a latência entre a mudança da frota física e o registro no sistema seja mínima, enquanto a centralização do cadastro de usuários garante o controle administrativo sobre o acesso ao recurso.
+Abaixo, detalha-se a matriz de manutenção de ativos:
+Entidade de Cadastro
+Responsável pelo Cadastro
+Regra de Negócio Associada
+Professores e Motoristas
+Administrador
+Validação de credenciais e permissões de acesso.
+Usuários Temporários
+Administrador
+Vinculação obrigatória a uma data de expiração (TTL).
+Veículos e Capacidade
+Motorista
+Definição do limite de assentos para o algoritmo de cálculo de frota.
+Pontos e Horários de Embarque
+Administrador
+Definição de pontos georreferenciados e janelas de tempo padrão.
+Estes registros estáticos servem como os parâmetros fundamentais que alimentam a máquina de estados de confirmação automática e o motor de otimização de rotas.
+4. Automação do Ciclo de Confirmação e Logística Reversa
+A eficiência operacional deste ecossistema reside na automação do ciclo de vida da reserva. O sistema substitui a confirmação passiva por uma abordagem proativa que utiliza a Reclamação Dinâmica de Capacidade. Ao liberar assentos de usuários não confirmados em tempo real, o sistema permite que o algoritmo de provisionamento de frota realize o cálculo automático da quantidade de veículos necessária, podendo desmobilizar ativos inteiros em caso de baixa demanda, gerando economia direta de combustível e custos operacionais.
+O fluxo de confirmação e tratamento de exceções é estruturado conforme segue:
+Workflow Matutino: Disparo automatizado de solicitação de confirmação (ida/volta, local e horário) via sistema no início do dia previsto.
+Ajuste Dinâmico de Embarque: Interface via API de mapas para edição do local de embarque e inserção de informações adicionais pelo usuário.
+Ciclo de Persistência: Reenvio automático de notificações a cada 30 minutos em caso de ausência de resposta (latência de confirmação).
+Expurgo de Reserva (Logística Reversa): Após três tentativas sem resposta, a reserva é cancelada automaticamente. Este evento dispara um trigger de recalibragem de frota e, se necessário, notifica o motorista sobre a alteração de rota.
+Exceções e Solicitações Ad Hoc: O sistema permite que o usuário solicite vaga em dias não previstos em seu cronograma original. Esta solicitação é endereçada ao Administrador para validação manual de disponibilidade e inclusão no pool de cálculo.
+A confirmação consolidada é o gatilho para a execução do trajeto, onde a visibilidade técnica passa a ser o fator crítico.
+5. Monitoramento em Tempo Real e Comunicação Integrada
+A visibilidade em tempo real mitiga a ansiedade do usuário e otimiza a pontualidade através de uma arquitetura orientada a eventos. A telemetria básica permite que o sistema projete a chegada nos pontos de embarque com base no tráfego atual e na velocidade do ativo.
+As ferramentas de interação entre os atores do sistema incluem:
+📍 Tracking de Ativos: Monitoramento em tempo real do deslocamento geográfico dos veículos em operação.
+🕒 Dynamic ETA: Cálculo dinâmico de estimativa de chegada aos pontos de embarque subsequentes.
+💬 Arquitetura de Mensageria: Suporte a canais de comunicação 1:1 (individual) e 1:N (broadcast/coletiva) para alinhamentos logísticos imediatos.
+🔔 Eventos de Cancelamento: Notificação automática imediata ao motorista em caso de cancelamento de última hora por parte do usuário, permitindo a otimização dinâmica da rota.
+Todos os dados gerados durante a execução do trajeto são persistidos para fins de auditoria e análise de performance.
+6. Inteligência de Dados e Auditoria Operacional
+A transformação de dados operacionais em inteligência de gestão é o que sustenta a escalabilidade e a transparência do serviço. O Registro de Presença, executado obrigatoriamente pelo motorista nos momentos de embarque de ida e de volta, serve como a verdade absoluta para a auditoria de utilização e justificativa de custos. Sem o check-in duplo, a visibilidade sobre o "no-show" real ficaria comprometida, prejudicando o planejamento futuro.
+O sistema deve gerar os seguintes artefatos de dados para análise da alta administração:
+[ ] Relatórios de Utilização Transversal: Consolidação de volume de passageiros por período, ativo e rota.
+[ ] Histórico de Utilização Individual: Log detalhado de deslocamentos realizados, permitindo rastreabilidade por usuário.
+[ ] Auditoria de Presença (Check-in Audit): Cruzamento de dados entre vagas confirmadas e presença efetiva (ida e volta) para identificação de gargalos.
+[ ] Log de Eficiência de Frota: Relatório de performance comparando a quantidade de veículos provisionados versus a demanda real confirmada e transportada.
+O cumprimento rigoroso destes requisitos resulta em um sistema de transporte docente eficiente, escalável e transparente, assegurando que a infraestrutura logística opere com a mesma excelência exigida pela atividade acadêmica.
+
+
+
+---------------------------------------------------------------------------------------------------------
+
+Criação de um MINIMUNDO
+1- Atores do Sistema
+2- Processo 
+3- struturação e Viabilidade de Negócio
+4- Visão Geral e Posicionamento de Mercado
+5- Soluções e Funcionalidades da Plataforma (Escopo)
+6- Modelo de Negócio 
+7- Gestão de Riscos e Estruturação Jurídica
+8- Estratégia 
+
+
+
+RUP e CMM (Capability Maturity
+
+Model)
+Processo Unificado
+
+Dirigido por casos de uso
+Baseado em componentes
+Centrado em arquitetura
+Iterativo e Incremental
+Framework genérico de um processo de
+desenvolvimento
+
+Seguindo Ian Sommerville em engenharia de softaware
+
+Estudos de caso
+Métodos ágeis
+Requisitos funcionais e não funcionais
+O documento de requisitos de software
+Especificação de requisitos
+Processos de engenharia de requisitos
+
+Engenharia de requisitos 
+Requisitos funcionais e não funcionais
+O documento de requisitos de software
+Especificação de requisitos 
+Processos de engenharia de requisitos  
+Engenharia de software
+Elicitação e análise de requisitos 
+Validação de requisitos
+
+Gerenciamento de requisitos
+Modelagem de sistemas
+Modelos de contexto 
+Modelos de interação
+Modelos estruturais
+Modelos comportamentais
+Engenharia dirigida a modelos
+
+Projeto de arquitetura
+Decisões de projeto de arquitetura
+Visões de arquitetura
+Padrões de arquitetura
+Arquiteturas de aplicações
+
+Casos de Uso
+Diagrama de Classe
+Diagramas de Interação (Sequencia/Colaboração)
+Diagrama de Atividade 
+Diagrama de Estado
+Diagrama de Implementação (Implantação / Componentes)
+
+precisamos ter:
+
+Entendimento do domínio da aplicação
+Entendimento do problema 
+Entendimento do negócio
+Entendimento das necessidades e 
+limitações dos stakeholders do sistema
+
+
+
+Elicitação (papel do cliente
+Coletar informações
+Sanar dúvidas
+Validar dados
+
+Criar perguntas e as respondelas para melhorar os requesitos
+
+Objetivo do sistema é: 
+Pra quem serve esse sistema: 
+CADASTROS DE:
+VENDA:
+GERAR RELATÓRIOS DE:
+Estrutura organizacional:
+Público alvo:
+Usuários envolvidos:
+Procedimento operacionais, gerenciais e estratégicos:
+Estratégico:
+
+---------------------------------------------------------------------------------------------------------
+
+Requesitos:
+Requisitos funcionais:
+
+O sistema deve permitir:
+- definição de perfis de usuários (administrador, professor, motorista e temporário);
+- cadastro de professores, motoristas e temporários (apenas o administrador);
+- cadastro de temporários com período de validade definido (apenas o administrador);
+- cadastro de veículos e da quantidade de lugares em cada um (apenas os motoristas);
+- cadastro de locais e horários de embarque padrão (apenas o administrador);
+- envio automático de solicitação de confirmação (ida e volta, horário e local) ao usuário (professor ou temporário) na manhã do dia em que está previsto o uso do transporte;
+- edição do local de embarque usando o recurso do mapa e inserção de informações adicionais;
+- reenvio automático da solicitação de confirmação após 30 minutos caso não haja resposta do usuário;
+- cancelamento automático da reserva e liberação da vaga após três tentativas sem confirmação; 
+- cálculo automático da quantidade de veículos necessária para atender às confirmações;
+- envio de mensagens entre usuários, de forma individual ou coletiva;
+- solicitação de vaga (endereçada ao administrador) em um dia diferente do previsto;
+- cancelamento do uso com notificação automática ao motorista;
+- acompanhamento em tempo real do trajeto dos veículos, com estimativa de chegada aos pontos de embarque;
+- geração de relatórios e histórico de utilização do transporte;
+- registro de presença no embarque de ida e de volta (apenas o motorista).
+
+
+Identificador	Descrição do Requisito	Tipo de Requisito	Atores Envolvidos	Ações Automatizadas	Restrições de Acesso	Fonte
+RF01	Definição de perfis de usuários (administrador, professor, motorista e temporário).	Configuração	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF02	Cadastro de professores, motoristas e temporários, incluindo período de validade para perfis temporários.	Cadastro	Administrador, Professor, Motorista, Temporário	Não	Apenas administrador	1
+RF04	Cadastro de veículos e da respectiva quantidade de lugares disponíveis.	Cadastro	Motorista	Não	Apenas motorista	1
+RF05	Cadastro de locais e horários de embarque padrão no sistema.	Cadastro	Administrador	Não	Apenas administrador	1
+RF06	Envio de solicitação de confirmação (ida/volta, horário, local) na manhã da utilização do serviço.	Notificação	Professor, Temporário	Sim	Não especificado	1
+RF07	Edição do local de embarque via mapa e inserção de informações adicionais pelo usuário.	Edição	Professor, Temporário	Não	Não especificado	1
+RF08	Reenvio automático da solicitação de confirmação após 30 minutos sem resposta do usuário.	Notificação	Professor, Temporário	Sim	Não especificado	1
+RF09	Cancelamento automático da reserva e liberação da vaga após três tentativas de contato sem confirmação.	Reserva	Sistema	Sim	Não especificado	1
+RF10	Cálculo automatizado da quantidade de veículos necessária para atender às confirmações recebidas.	Logística	Sistema	Sim	Não especificado	1
+RF11	Envio de mensagens entre usuários (individual ou coletiva) via sistema.	Comunicação	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF12	Solicitação de vaga em dia diferente do previsto endereçada para aprovação do administrador.	Solicitação	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF13	Cancelamento do uso do transporte com envio de notificação automática ao motorista.	Notificação	Motorista, Professor, Temporário	Sim	Não especificado	1
+RF14	Acompanhamento em tempo real do trajeto do veículo e estimativa de horário de chegada.	Monitoramento	Administrador, Professor, Motorista, Temporário	Sim	Não especificado	1
+RF15	Geração de relatórios gerenciais e histórico completo de utilização do transporte.	Relatório	Não especificado	Não	Não especificado	1
+RF16	Registro de presença dos passageiros no momento do embarque de ida e de volta.	Registro	Motorista	Não	Apenas motorista	1
+
+
+Sistema de Gerencia de trasportes para professores
+
+- Visão geral e usuarios
+admin (cadatras as pessoas, e defini a validade de acesso do temporario, alem de e defini pontos de embarque) (administrador não pode cadastrar veiculos e nem quantas cadadeiras disponiveis direto no codigo, ou seja admin cadastrar motoristas mas não sabe os carros e quantidades de desponibilidades de passageiros "professores" e "Temporarios"
+
+
+
+
+professor = passageiro central (não altera rota) (professor precisa confirmar ida, volta, atestar o horario e validar o local.
+
+podendo editar o local de embarque
+adicionar informações em texto 
+tudo isso no mesmo dia do embarque, uma confirmação a cada 30 minutos, caso não confirmado, cancela automaticamente, e enviar aerta para o motorista e informa o professor, para liberar a vaga.
+
+similar um aplicativo de delivere com exigencia de resposta rapida, a cada 30 minutos, caso tenha uma confirmação pode cancelar as notificações. caso não confirmado cancela.
+
+
+
+ou seja precisamos ter um micro gerenciamento
+
+
+
+
+
+
+motorista = operacional (não mexe no cadastro de professor) (apenas motoristas cadsatra veiculos e acentos)
+impedir motorista de esquecer acentos em atualização de veiculos
+
+
+
+
+temporario = visitantes de curto prazo
+
+
+
+
+- gestão de vagas
+alerta da confirmação da viagem (em 30 minutos dispara solicitação) 3 vezes 
+
+ao confirmar tem que selecionar o local que vai embarcar
+CORAÇÃO da logista o sistema precisa fazer o calculo de quantos carros são necessarios para o dia. de forma mais automatizada, ou seja a frota precisa sair na medida certa
+
+tem que ter uma gestão diaria, pode ter imprevisto de lidar com a gestão diaria, caso altere a sua grade, cancele, ou qualquer alteração de rotas precisa ter notificações para o motorista, todos na mesa rota
+
+- dia dotrasporte
+precisa ter rastreamento do trajeto, motorista que registra ponto da presensa, ida e volta para garantir quem usou o serviço, passageiro sabe exatamente onde o motorista esta 
+
+- relatorios e historicos
+o sistema tem que guardar tudo
+presenças, lotação dos veiculos, rotas, num painel dashboard para admin, arquivas historico para consultas
+
+
+- não pode ter disperdicio de rota, ou seja caso tenha um cancelamento de rota, o sisitema deve "recalcular" para uma nova rota caso exista.
+
+
+
+intervalo de 90 minutos com 3 notificações, sendo a cada 30 minutos
+
+
+
+
+
+o foco e o software fazer o calculo automarizado de forma rapida e inteligente, sem margem para erros, como um sistema de aeronave, como se fosse uma compania aeria, isso vai definir as linguagens de programação.
+
+o sistema precisa aplicar a logica: adicionar e remove os veiculos/motoristas, depois de validar os confirmados, com precisão cirurgica, a dinamica, precisa fazer isso mesmo com os veiculos em movimentos, em tmepo real, ou seja ferramentas de suporte bem pesados, pois o professor pode cancelar a qualquer instante 
+
+precisa ter instimativa de chegada aos pontos
+
+
+o objetivo pricipal e economizar os recursos, e utilizar os recursos da melhor forma possivel, sem ter gastos desnecessarios de gasolina, e kilometragem pro exemplo, nem de banco vazio ou carros desnecessarios na rua, ou seja se o calculo inicial era de 10 veiculos e muita gente não confirmou o sistema deve calcular rapidamente quais veiculos vão para rua de maneira mais "eficiente"
+
+o sistema não fala de alocar melhor por distancia dos "passageiros" e tambem não fala de desenhar o melhor rota.?
+
+
+
+os dados dos celulares dos clientes, momtoristas, e professores, devem ir para um "celebreo matematico" ele é a almo do projeto, 
+
+nosso projeto não precisa ser bonito nem ter dsiner bonitinho, precisa ser inteligente , e ter um super celebro matematico.
+
+Com certeza! Como uma inteligência artificial, processei o roteiro de conversa que você compartilhou e o reescrevi em formato de texto contínuo. Transformei o diálogo em um artigo estruturado que detalha a arquitetura, as regras de negócios e as reflexões filosóficas sobre esse sistema de transporte.
+
+Aqui está a transcrição em formato de artigo analítico:
+
+---
+
+## A Otimização Implacável: Análise de um Sistema de Gerenciamento de Transporte
+
+A rotina matinal de muitos profissionais, como uma professora correndo contra o relógio em uma manhã chuvosa de terça-feira, é frequentemente marcada pelo caos e por imprevistos. Quando o transporte corporativo falha ou não tolera atrasos, o impacto na vida do trabalhador é imediato. Essa realidade serve como pano de fundo para a análise de um rigoroso sistema de software desenvolvido para gerenciar o transporte de professores: uma plataforma projetada para erradicar a ineficiência logística, mesmo que à custa da flexibilidade humana.
+
+### Arquitetura de Perfis e Centralização de Poder
+
+O documento de requisitos do sistema revela uma "mini-sociedade" digital estruturada de forma altamente hierárquica e rígida. A distribuição de poder na plataforma é baseada em quatro perfis de usuário distintos:
+
+* **Administrador:** O arquiteto do sistema, detentor da "fonte única de verdade". É o único com permissão para desenhar rotas, definir paradas, cadastrar usuários e estipular a capacidade máxima das vans.
+* **Professor:** O usuário final do transporte, que possui autonomia quase nula sobre o sistema, sendo submetido a regras rígidas de confirmação e embarque.
+* **Motorista:** O executor operacional e "auditor final" da realidade física, responsável por atestar quem realmente embarcou.
+* **Usuário Temporário:** Um perfil de acesso provisório, também gerido estritamente pelo Administrador.
+
+Essa descentralização nula de informações cria um gargalo proposital. Se o Administrador não atualizar o sistema informando que uma van maior substituiu a van padrão, o software operará "às cegas", limitando o número de passageiros e gerando atritos com a realidade física.
+
+### O Combate às "Vagas Fantasmas"
+
+A principal patologia operacional que o sistema tenta curar é o desperdício gerado pelas "vagas fantasmas". Isso ocorre quando um professor reserva um assento, mas cancela de última hora ou simplesmente não aparece. Em um modelo tradicional, esse assento rodaria vazio, a instituição pagaria pelo quilômetro rodado sem proveito, e outros professores poderiam ser impedidos de usar o transporte por uma falsa lotação.
+
+Para combater isso, o sistema implementa uma engenharia de tráfego que lembra o modelo de elasticidade de servidores em nuvem, mas aplicado ao asfalto. A plataforma exige que os usuários confirmem sua viagem na madrugada do próprio dia de uso.
+
+O rigor dessa regra se manifesta em uma janela de tolerância estreita. O sistema dispara alertas automáticos e, se o professor ignorar as três notificações (espaçadas em intervalos de 30 minutos), a sua reserva é cancelada compulsoriamente.
+
+### O Motorista como Auditor da Realidade
+
+Apesar de toda a automação e das confirmações digitais, o sistema reconhece que o mundo físico é caótico. Para fechar o ciclo de validação, a plataforma exige que o mundo digital se encontre com o mundo físico na porta da van.
+
+O motorista torna-se o único responsável por validar o embarque real de cada passageiro, registrando a presença no sistema no momento do acesso. O software não permite soluções de contorno eletrônicas (como catracas autônomas) para burlar essa etapa; o ser humano atrás do volante é o selo definitivo de que o serviço foi prestado. Isso gera um banco de dados altamente preciso que cruza a intenção do passageiro com o comportamento real.
+
+### Dados, Punição e Eficiência Extrema
+
+O acúmulo contínuo das ações dos usuários gera um repositório de dados valioso para a alta gestão. O comportamento de cada professor é mapeado em mapas de calor e relatórios quantitativos. O sistema identifica padrões de lentidão, atrasos crônicos e cancelamentos sistemáticos. Com o tempo, a administração ganha uma capacidade brutal de previsão e otimização, podendo reestruturar rotas ou cortar frotas baseada puramente em dados incontestáveis.
+
+
+
+Especificação Funcional: Sistema de Gerência do Transporte de Professores
+1. Introdução e Visão Estratégica
+A gestão da mobilidade docente em ambientes institucionais complexos exige uma transição definitiva do modelo de orquestração manual para uma arquitetura digital integrada. A dependência de processos legados e descentralizados não apenas eleva o risco de falhas operacionais críticas, mas também resulta na subutilização crônica de ativos logísticos. Este sistema foi concebido para automatizar o ciclo de vida do transporte, mitigando erros de agendamento e otimizando recursos institucionais através de uma visão analítica. O propósito fundamental deste documento é estabelecer as diretrizes técnicas para uma solução que centralize o estado da verdade operacional, integrando administração, corpo docente e logística de campo (motoristas) em um ecossistema coeso de dados e serviços. Esta visão estratégica depende, primordialmente, da estruturação rigorosa dos perfis de acesso e suas respectivas matrizes de responsabilidade.
+2. Governança de Acessos e Matriz de Responsabilidades
+Em uma arquitetura de sistemas corporativos, a segregação de funções (SoD) é o mecanismo primário para garantir a integridade dos fluxos de trabalho e a segurança dos dados. A definição clara de perfis não apenas previne conflitos de agendamento, mas assegura a Integridade Referencial do sistema — garantindo, por exemplo, que cada veículo esteja obrigatoriamente vinculado a um operador habilitado e que registros de presença sejam vinculados a usuários autenticados.
+O sistema opera sob quatro perfis fundamentais:
+Administrador: Gestor central responsável pela manutenção da consistência do banco de dados. Suas competências incluem o provisionamento de usuários (professores, motoristas e temporários), a gestão de políticas de acesso temporal e a definição dos parâmetros de embarque (locais e horários). É o nó de decisão para a validação de fluxos de exceção.
+Professor: Usuário final do serviço. Possui permissões para interagir com a máquina de estados de confirmação, realizar geolocalização de embarque via interface de mapa, inserir metadados adicionais em suas reservas e utilizar os canais de mensageria.
+Motorista: Responsável pelo Gerenciamento Descentralizado de Ativos. Cabe a este perfil o input técnico de veículos e capacidade de assentos, além da execução do protocolo de validação de presença em tempo real (check-in de ida e volta).
+Temporário: Perfil sujeito a políticas de Time-to-Live (TTL). Possui competências operacionais idênticas às do professor, porém com acesso condicionado a um período de validade definido pelo Administrador no momento do cadastro.
+Uma vez estabelecidos os perfis, o sistema estrutura os parâmetros de Master Data necessários para que os fluxos dinâmicos operem com máxima precisão.
+3. Gestão de Cadastros e Ativos Logísticos
+O rigor no cadastro de entidades é o que permite ao sistema processar a inteligência de cálculo necessária para a operação. A descentralização da gestão de ativos (veículos) para os motoristas garante que a latência entre a mudança da frota física e o registro no sistema seja mínima, enquanto a centralização do cadastro de usuários garante o controle administrativo sobre o acesso ao recurso.
+Abaixo, detalha-se a matriz de manutenção de ativos:
+Entidade de Cadastro
+Responsável pelo Cadastro
+Regra de Negócio Associada
+Professores e Motoristas
+Administrador
+Validação de credenciais e permissões de acesso.
+Usuários Temporários
+Administrador
+Vinculação obrigatória a uma data de expiração (TTL).
+Veículos e Capacidade
+Motorista
+Definição do limite de assentos para o algoritmo de cálculo de frota.
+Pontos e Horários de Embarque
+Administrador
+Definição de pontos georreferenciados e janelas de tempo padrão.
+Estes registros estáticos servem como os parâmetros fundamentais que alimentam a máquina de estados de confirmação automática e o motor de otimização de rotas.
+4. Automação do Ciclo de Confirmação e Logística Reversa
+A eficiência operacional deste ecossistema reside na automação do ciclo de vida da reserva. O sistema substitui a confirmação passiva por uma abordagem proativa que utiliza a Reclamação Dinâmica de Capacidade. Ao liberar assentos de usuários não confirmados em tempo real, o sistema permite que o algoritmo de provisionamento de frota realize o cálculo automático da quantidade de veículos necessária, podendo desmobilizar ativos inteiros em caso de baixa demanda, gerando economia direta de combustível e custos operacionais.
+O fluxo de confirmação e tratamento de exceções é estruturado conforme segue:
+Workflow Matutino: Disparo automatizado de solicitação de confirmação (ida/volta, local e horário) via sistema no início do dia previsto.
+Ajuste Dinâmico de Embarque: Interface via API de mapas para edição do local de embarque e inserção de informações adicionais pelo usuário.
+Ciclo de Persistência: Reenvio automático de notificações a cada 30 minutos em caso de ausência de resposta (latência de confirmação).
+Expurgo de Reserva (Logística Reversa): Após três tentativas sem resposta, a reserva é cancelada automaticamente. Este evento dispara um trigger de recalibragem de frota e, se necessário, notifica o motorista sobre a alteração de rota.
+Exceções e Solicitações Ad Hoc: O sistema permite que o usuário solicite vaga em dias não previstos em seu cronograma original. Esta solicitação é endereçada ao Administrador para validação manual de disponibilidade e inclusão no pool de cálculo.
+A confirmação consolidada é o gatilho para a execução do trajeto, onde a visibilidade técnica passa a ser o fator crítico.
+5. Monitoramento em Tempo Real e Comunicação Integrada
+A visibilidade em tempo real mitiga a ansiedade do usuário e otimiza a pontualidade através de uma arquitetura orientada a eventos. A telemetria básica permite que o sistema projete a chegada nos pontos de embarque com base no tráfego atual e na velocidade do ativo.
+As ferramentas de interação entre os atores do sistema incluem:
+📍 Tracking de Ativos: Monitoramento em tempo real do deslocamento geográfico dos veículos em operação.
+🕒 Dynamic ETA: Cálculo dinâmico de estimativa de chegada aos pontos de embarque subsequentes.
+💬 Arquitetura de Mensageria: Suporte a canais de comunicação 1:1 (individual) e 1:N (broadcast/coletiva) para alinhamentos logísticos imediatos.
+🔔 Eventos de Cancelamento: Notificação automática imediata ao motorista em caso de cancelamento de última hora por parte do usuário, permitindo a otimização dinâmica da rota.
+Todos os dados gerados durante a execução do trajeto são persistidos para fins de auditoria e análise de performance.
+6. Inteligência de Dados e Auditoria Operacional
+A transformação de dados operacionais em inteligência de gestão é o que sustenta a escalabilidade e a transparência do serviço. O Registro de Presença, executado obrigatoriamente pelo motorista nos momentos de embarque de ida e de volta, serve como a verdade absoluta para a auditoria de utilização e justificativa de custos. Sem o check-in duplo, a visibilidade sobre o "no-show" real ficaria comprometida, prejudicando o planejamento futuro.
+O sistema deve gerar os seguintes artefatos de dados para análise da alta administração:
+[ ] Relatórios de Utilização Transversal: Consolidação de volume de passageiros por período, ativo e rota.
+[ ] Histórico de Utilização Individual: Log detalhado de deslocamentos realizados, permitindo rastreabilidade por usuário.
+[ ] Auditoria de Presença (Check-in Audit): Cruzamento de dados entre vagas confirmadas e presença efetiva (ida e volta) para identificação de gargalos.
+[ ] Log de Eficiência de Frota: Relatório de performance comparando a quantidade de veículos provisionados versus a demanda real confirmada e transportada.
+O cumprimento rigoroso destes requisitos resulta em um sistema de transporte docente eficiente, escalável e transparente, assegurando que a infraestrutura logística opere com a mesma excelência exigida pela atividade acadêmica.
+
+
+
+
+Quais são os quatro perfis de usuários que o sistema deve permitir definir?
+Administrador, professor, motorista e temporário.
+
+Qual perfil de usuário possui permissão exclusiva para cadastrar professores, motoristas e temporários?
+Administrador
+
+No cadastro de usuários temporários, qual dado adicional é obrigatório?
+Período de validade definido.
+
+Quem é o responsável pelo cadastro de veículos no sistema?
+Os motoristas
+
+Além da identificação do veículo, que informação numérica deve ser registrada no seu cadastro?
+Quantidade de lugares.
+
+Quem possui atribuição para cadastrar os locais e horários de embarque padrão?
+Administrador
+
+Em qual período do dia a solicitação de confirmação é enviada automaticamente ao usuário?
+Na manhã do dia em que o transporte será usado.
+
+Quais categorias de usuários recebem o envio automático de solicitação de confirmação?
+Professor ou temporário.
+
+Quais dados de viagem devem constar na solicitação de confirmação enviada ao usuário?
+Ida e volta, horário e local.
+
+Qual recurso tecnológico deve ser integrado para permitir a edição do local de embarque?
+Recurso de mapa e inserção de informações adicionais.
+
+Além do mapa, o que o usuário pode inserir ao editar seu local de embarque?
+Informações adicionais.
+
+Quanto tempo o sistema deve aguardar sem resposta antes de reenviar a solicitação de confirmação?
+30 minutos.
+
+O que ocorre automaticamente com a reserva após três tentativas de confirmação sem resposta?
+Cancelamento da reserva e liberação da vaga.
+
+Qual parâmetro o sistema utiliza para calcular automaticamente a quantidade de veículos necessária?
+As confirmações de uso recebidas.
+
+De quais duas formas o sistema deve permitir o envio de mensagens entre usuários?
+Individual ou coletiva.
+
+A quem deve ser endereçada a solicitação de vaga para um dia diferente do previsto?
+Administrador
+
+Quem recebe uma notificação automática quando um usuário cancela o uso do transporte?
+O motorista.
+
+Quem recebe uma notificação automática quando um usuário cancela o uso do transporte?
+O motorista.
+
+O que o sistema permite visualizar em relação ao deslocamento dos veículos em tempo real?
+O trajeto dos veículos.
+
+Qual dado preditivo o sistema fornece no acompanhamento em tempo real para os passageiros?
+Estimativa de chegada aos pontos de embarque.
+
+Quais documentos de gestão o sistema deve ser capaz de gerar para a administração?
+Relatórios e histórico de utilização do transporte.
+
+Quem detém a permissão exclusiva para realizar o registro de presença no embarque?
+O motorista.
+
+Em quais momentos da jornada o registro de presença deve ser efetuado?
+No embarque de ida e no de volta.
+
+O sistema permite que o motorista defina perfis de usuários?
+Não, essa é uma funcionalidade geral do sistema (usualmente restrita ao administrador).
+
+A reserva de um professor é cancelada após quantas falhas de confirmação?
+Três tentativas.
+
+Qual o objetivo da liberação da vaga após o cancelamento automático por falta de confirmação?
+Permitir que a vaga seja utilizada por outro usuário
+
+O cálculo da frota necessária para o dia é feito de forma manual ou automática?
+Automática.
+
+O professor pode solicitar vaga em dias não previstos?
+Sim, desde que a solicitação seja endereçada ao administrador.
+
+O reenvio da confirmação ocorre em qual condição específica?
+Caso não haja resposta do usuário após o primeiro envio.
+
+Termo: Registro de Presença?
+Ação executada apenas pelo motorista nos momentos de embarque de ida e volta.
+
+Qual o gatilho para o envio da notificação ao motorista sobre o cancelamento do uso?
+O cancelamento do uso pelo próprio usuário.
+
+O sistema deve prever o cadastro de veículos por qual tipo de usuário?
+Apenas pelos motoristas.
+
+Os horários de embarque padrão são definidos por qual perfil?
+Apenas o administrador.
+
+O sistema deve enviar a solicitação de confirmação para quais dois tipos de trajetos?
+Ida e volta.
+
+Qual a finalidade de permitir a inserção de informações adicionais no local de embarque?
+Complementar a localização definida pelo recurso de mapa.
+
+O que o sistema faz após 30 minutos de silêncio do usuário sobre a confirmação?
+Realiza o reenvio automático da solicitação.
+
+O registro de histórico serve para documentar qual aspecto do sistema?
+A utilização do transporte.
+
+O cálculo de veículos é disparado por qual evento do sistema?
+Pelas confirmações dos usuários.
+
+Um motorista pode cadastrar novos professores no sistema?
+Não, apenas o administrador possui essa permissão.
+
+Qual perfil pode editar o local de embarque usando o mapa?
+O usuário (professor ou temporário).
+
+O acompanhamento em tempo real é restrito apenas ao administrador?
+Não, o requisito não especifica restrição, permitindo o acompanhamento geral do trajeto.
+
+O envio de mensagens individuais é uma funcionalidade disponível no sistema?
+Sim, o sistema permite mensagens individuais ou coletivas.
+
+Qual a principal diferença entre o cadastro de um professor e um temporário?
+O temporário exige a definição de um período de validade.
+
+A estimativa de chegada é calculada para quais pontos específicos?
+Pontos de embarque.
+
+O que o administrador faz em relação a locais e horários?
+Cadastra os padrões de embarque.
+
+Quantas tentativas de reenvio de confirmação o sistema realiza antes do cancelamento?
+Duas (totalizando três tentativas com a primeira).
+
+O motorista pode registrar presença apenas na ida?
+Não, deve registrar tanto na ida quanto na volta.
+
+O cancelamento de uso gera notificação manual ou automática para o motorista?
+Notificação automática.
+
+Quem é responsável por inserir informações adicionais sobre o ponto de encontro no mapa?
+O usuário que edita o local de embarque.
+
+O sistema permite o envio de mensagens para todos os usuários de uma vez?
+Sim, através do envio de forma coletiva.
+
+Qual funcionalidade permite auditar as viagens passadas?
+Geração de relatórios e histórico de utilização.
+
+Quem é o responsável por realizar o cadastro de professores e motoristas?
+O administrador.
+
+
+
+---------------------------------------------------------------------------------------------------------
+
+
+RUP e CMM (Capability Maturity
+
+Model)
+Processo Unificado
+
+Dirigido por casos de uso
+Baseado em componentes
+Centrado em arquitetura
+Iterativo e Incremental
+Framework genérico de um processo de
+desenvolvimento
+
+Seguindo Ian Sommerville em engenharia de softaware
+
+Estudos de caso
+Métodos ágeis
+Requisitos funcionais e não funcionais
+O documento de requisitos de software
+Especificação de requisitos
+Processos de engenharia de requisitos
+
+Engenharia de requisitos 
+Requisitos funcionais e não funcionais
+O documento de requisitos de software
+Especificação de requisitos 
+Processos de engenharia de requisitos  
+Engenharia de software
+Elicitação e análise de requisitos 
+Validação de requisitos
+
+Gerenciamento de requisitos
+Modelagem de sistemas
+Modelos de contexto 
+Modelos de interação
+Modelos estruturais
+Modelos comportamentais
+Engenharia dirigida a modelos
+
+Projeto de arquitetura
+Decisões de projeto de arquitetura
+Visões de arquitetura
+Padrões de arquitetura
+Arquiteturas de aplicações
+
+Casos de Uso
+Diagrama de Classe
+Diagramas de Interação (Sequencia/Colaboração)
+Diagrama de Atividade 
+Diagrama de Estado
+Diagrama de Implementação (Implantação / Componentes)
+
+precisamos ter:
+
+Entendimento do domínio da aplicação
+Entendimento do problema 
+Entendimento do negócio
+Entendimento das necessidades e 
+limitações dos stakeholders do sistema
+
+
+
+Elicitação (papel do cliente
+Coletar informações
+Sanar dúvidas
+Validar dados
+
+Criar perguntas e as respondelas para melhorar os requesitos
+
+Objetivo do sistema é: 
+Pra quem serve esse sistema: 
+CADASTROS DE:
+VENDA:
+GERAR RELATÓRIOS DE:
+Estrutura organizacional:
+Público alvo:
+Usuários envolvidos:
+Procedimento operacionais, gerenciais e estratégicos:
+Estratégico:
+
+---------------------------------------------------------------------------------------------------------
+
+Requesitos:
+Requisitos funcionais:
+
+O sistema deve permitir:
+- definição de perfis de usuários (administrador, professor, motorista e temporário);
+- cadastro de professores, motoristas e temporários (apenas o administrador);
+- cadastro de temporários com período de validade definido (apenas o administrador);
+- cadastro de veículos e da quantidade de lugares em cada um (apenas os motoristas);
+- cadastro de locais e horários de embarque padrão (apenas o administrador);
+- envio automático de solicitação de confirmação (ida e volta, horário e local) ao usuário (professor ou temporário) na manhã do dia em que está previsto o uso do transporte;
+- edição do local de embarque usando o recurso do mapa e inserção de informações adicionais;
+- reenvio automático da solicitação de confirmação após 30 minutos caso não haja resposta do usuário;
+- cancelamento automático da reserva e liberação da vaga após três tentativas sem confirmação; 
+- cálculo automático da quantidade de veículos necessária para atender às confirmações;
+- envio de mensagens entre usuários, de forma individual ou coletiva;
+- solicitação de vaga (endereçada ao administrador) em um dia diferente do previsto;
+- cancelamento do uso com notificação automática ao motorista;
+- acompanhamento em tempo real do trajeto dos veículos, com estimativa de chegada aos pontos de embarque;
+- geração de relatórios e histórico de utilização do transporte;
+- registro de presença no embarque de ida e de volta (apenas o motorista).
+
+
+Identificador	Descrição do Requisito	Tipo de Requisito	Atores Envolvidos	Ações Automatizadas	Restrições de Acesso	Fonte
+RF01	Definição de perfis de usuários (administrador, professor, motorista e temporário).	Configuração	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF02	Cadastro de professores, motoristas e temporários, incluindo período de validade para perfis temporários.	Cadastro	Administrador, Professor, Motorista, Temporário	Não	Apenas administrador	1
+RF04	Cadastro de veículos e da respectiva quantidade de lugares disponíveis.	Cadastro	Motorista	Não	Apenas motorista	1
+RF05	Cadastro de locais e horários de embarque padrão no sistema.	Cadastro	Administrador	Não	Apenas administrador	1
+RF06	Envio de solicitação de confirmação (ida/volta, horário, local) na manhã da utilização do serviço.	Notificação	Professor, Temporário	Sim	Não especificado	1
+RF07	Edição do local de embarque via mapa e inserção de informações adicionais pelo usuário.	Edição	Professor, Temporário	Não	Não especificado	1
+RF08	Reenvio automático da solicitação de confirmação após 30 minutos sem resposta do usuário.	Notificação	Professor, Temporário	Sim	Não especificado	1
+RF09	Cancelamento automático da reserva e liberação da vaga após três tentativas de contato sem confirmação.	Reserva	Sistema	Sim	Não especificado	1
+RF10	Cálculo automatizado da quantidade de veículos necessária para atender às confirmações recebidas.	Logística	Sistema	Sim	Não especificado	1
+RF11	Envio de mensagens entre usuários (individual ou coletiva) via sistema.	Comunicação	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF12	Solicitação de vaga em dia diferente do previsto endereçada para aprovação do administrador.	Solicitação	Administrador, Professor, Motorista, Temporário	Não	Não especificado	1
+RF13	Cancelamento do uso do transporte com envio de notificação automática ao motorista.	Notificação	Motorista, Professor, Temporário	Sim	Não especificado	1
+RF14	Acompanhamento em tempo real do trajeto do veículo e estimativa de horário de chegada.	Monitoramento	Administrador, Professor, Motorista, Temporário	Sim	Não especificado	1
+RF15	Geração de relatórios gerenciais e histórico completo de utilização do transporte.	Relatório	Não especificado	Não	Não especificado	1
+RF16	Registro de presença dos passageiros no momento do embarque de ida e de volta.	Registro	Motorista	Não	Apenas motorista	1
+
+
+Sistema de Gerencia de trasportes para professores
+
+- Visão geral e usuarios
+admin (cadatras as pessoas, e defini a validade de acesso do temporario, alem de e defini pontos de embarque) (administrador não pode cadastrar veiculos e nem quantas cadadeiras disponiveis direto no codigo, ou seja admin cadastrar motoristas mas não sabe os carros e quantidades de desponibilidades de passageiros "professores" e "Temporarios"
+
+
+
+
+professor = passageiro central (não altera rota) (professor precisa confirmar ida, volta, atestar o horario e validar o local.
+
+podendo editar o local de embarque
+adicionar informações em texto 
+tudo isso no mesmo dia do embarque, uma confirmação a cada 30 minutos, caso não confirmado, cancela automaticamente, e enviar aerta para o motorista e informa o professor, para liberar a vaga.
+
+similar um aplicativo de delivere com exigencia de resposta rapida, a cada 30 minutos, caso tenha uma confirmação pode cancelar as notificações. caso não confirmado cancela.
+
+
+
+ou seja precisamos ter um micro gerenciamento
+
+
+
+
+
+
+motorista = operacional (não mexe no cadastro de professor) (apenas motoristas cadsatra veiculos e acentos)
+impedir motorista de esquecer acentos em atualização de veiculos
+
+
+
+
+temporario = visitantes de curto prazo
+
+
+
+
+- gestão de vagas
+alerta da confirmação da viagem (em 30 minutos dispara solicitação) 3 vezes 
+
+ao confirmar tem que selecionar o local que vai embarcar
+CORAÇÃO da logista o sistema precisa fazer o calculo de quantos carros são necessarios para o dia. de forma mais automatizada, ou seja a frota precisa sair na medida certa
+
+tem que ter uma gestão diaria, pode ter imprevisto de lidar com a gestão diaria, caso altere a sua grade, cancele, ou qualquer alteração de rotas precisa ter notificações para o motorista, todos na mesa rota
+
+- dia dotrasporte
+precisa ter rastreamento do trajeto, motorista que registra ponto da presensa, ida e volta para garantir quem usou o serviço, passageiro sabe exatamente onde o motorista esta 
+
+- relatorios e historicos
+o sistema tem que guardar tudo
+presenças, lotação dos veiculos, rotas, num painel dashboard para admin, arquivas historico para consultas
+
+
+- não pode ter disperdicio de rota, ou seja caso tenha um cancelamento de rota, o sisitema deve "recalcular" para uma nova rota caso exista.
+
+
+
+intervalo de 90 minutos com 3 notificações, sendo a cada 30 minutos
+
+
+
+
+
+o foco e o software fazer o calculo automarizado de forma rapida e inteligente, sem margem para erros, como um sistema de aeronave, como se fosse uma compania aeria, isso vai definir as linguagens de programação.
+
+o sistema precisa aplicar a logica: adicionar e remove os veiculos/motoristas, depois de validar os confirmados, com precisão cirurgica, a dinamica, precisa fazer isso mesmo com os veiculos em movimentos, em tmepo real, ou seja ferramentas de suporte bem pesados, pois o professor pode cancelar a qualquer instante 
+
+precisa ter instimativa de chegada aos pontos
+
+
+o objetivo pricipal e economizar os recursos, e utilizar os recursos da melhor forma possivel, sem ter gastos desnecessarios de gasolina, e kilometragem pro exemplo, nem de banco vazio ou carros desnecessarios na rua, ou seja se o calculo inicial era de 10 veiculos e muita gente não confirmou o sistema deve calcular rapidamente quais veiculos vão para rua de maneira mais "eficiente"
+
+o sistema não fala de alocar melhor por distancia dos "passageiros" e tambem não fala de desenhar o melhor rota.?
+
+
+
+os dados dos celulares dos clientes, momtoristas, e professores, devem ir para um "celebreo matematico" ele é a almo do projeto, 
+
+nosso projeto não precisa ser bonito nem ter dsiner bonitinho, precisa ser inteligente , e ter um super celebro matematico.
+
+Com certeza! Como uma inteligência artificial, processei o roteiro de conversa que você compartilhou e o reescrevi em formato de texto contínuo. Transformei o diálogo em um artigo estruturado que detalha a arquitetura, as regras de negócios e as reflexões filosóficas sobre esse sistema de transporte.
+
+Aqui está a transcrição em formato de artigo analítico:
+
+---

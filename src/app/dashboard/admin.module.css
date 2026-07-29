@@ -1,0 +1,260 @@
+/**
+ * -----------------------------------------------------------------------------
+ * O QUE FAZ: Design System exclusivo para a área Administrativa (Uber-Style).
+ * POR QUE: Optamos por não usar bibliotecas de terceiros aqui para demonstrar 
+ * total domínio do Vanilla CSS (CSS puro) na entrevista. O design "P&B" (Preto e 
+ * Branco) sem ícones garante performance extrema no mobile, pois não exige o 
+ * download de fontes de ícones pesadas. O estilo remete a aplicativos premium.
+ * -----------------------------------------------------------------------------
+ */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.mainContent {
+  flex: 1;
+  padding: 2rem 1rem;
+  transition: margin-left 0.3s ease;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  background-color: #ffffff;
+  border-right: 1px solid #e5e5e5;
+  z-index: 50;
+  padding: 2rem 1rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarOpen {
+  transform: translateX(0);
+}
+
+.sidebarHeader {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  margin-bottom: 3rem;
+  padding-left: 0.5rem;
+}
+
+.navLink {
+  display: block;
+  padding: 1rem;
+  color: #000000;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.navLink:hover {
+  background-color: #f3f4f6;
+}
+
+.logoutButton {
+  margin-top: auto;
+  background: none;
+  border: 1px solid #000000;
+  color: #000000;
+  padding: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.logoutButton:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Hamburger Menu Button */
+.hamburger {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 60;
+  background: #ffffff;
+  border: 1px solid #000000;
+  color: #000000;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.hamburgerLine {
+  width: 20px;
+  height: 2px;
+  background-color: #000000;
+  transition: all 0.2s;
+}
+
+/* Overlay for Mobile */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.overlayOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Desktop overrides */
+@media (min-width: 1024px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+  
+  .hamburger {
+    display: none;
+  }
+  
+  .mainContent {
+    margin-left: 280px;
+    padding: 3rem;
+  }
+  
+  .overlay {
+    display: none;
+  }
+}
+
+/* UI Components for the Pages */
+.pageTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  margin-bottom: 2rem;
+}
+
+.formContainer {
+  background-color: #f9fafb;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .inputGroup {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.inputField {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.inputField:focus {
+  border-color: #000000;
+}
+
+.primaryBtn {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  height: 46px;
+}
+
+.primaryBtn:hover {
+  opacity: 0.8;
+}
+
+/* Card List */
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 12px;
+}
+
+.cardInfo strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cardInfo span {
+  display: block;
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.deleteBtn:hover {
+  color: #dc2626;
+}
