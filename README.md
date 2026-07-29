@@ -144,7 +144,7 @@ SUPABASE_SERVICE_ROLE_KEY=sua_service_role_key
 npm run dev
 ```
 
-5. Acesse [http://localhost:3000](http://localhost:3000).
+5. Acesse [http://localhost:3000](http://localhost:3001).
 
 ---
 
