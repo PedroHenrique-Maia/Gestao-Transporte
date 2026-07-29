@@ -31,11 +31,13 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # arquivos de ambiente (nunca envie as chaves secretas)
+# arquivos de ambiente (nunca envie as chaves secretas)
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+ATENCAO.txt
 
 # vercel
 .vercel
